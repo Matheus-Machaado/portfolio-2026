@@ -3,6 +3,10 @@ http://matheus-machado-dev.com.br/* https://matheus-machado-dev.com.br/:splat 30
 http://www.matheus-machado-dev.com.br/* https://matheus-machado-dev.com.br/:splat 301!
 https://www.matheus-machado-dev.com.br/* https://matheus-machado-dev.com.br/:splat 301!
 
+# Link da bio do Instagram (o app transforma # em %23) e atalho pro case
+/%23case /#case 301!
+/case /#case 301
+
 # Pretty URL para detalhes de projeto
 /projeto/:id /projeto-detalhe.html?id=:id 200
 

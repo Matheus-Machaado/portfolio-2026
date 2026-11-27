@@ -677,9 +677,30 @@
     if (/github\.com$/.test(h)) return "github";
     return "outro";
   }
+  function onceInSession(k, fn) {
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (x) {}
+    fn();
+  }
+  function sessOrigin() {
+    try { return sessionStorage.getItem("mm-o") || "direto"; } catch (x) { return "direto"; }
+  }
   function trackArrival() {
     var q = new URLSearchParams(location.search), via = q.get("via");
-    try { if (!sessionStorage.getItem("mm-v")) { sessionStorage.setItem("mm-v", "1"); countEvent("visita", "-", origin(via)); } } catch (x) {}
+    try {
+      if (!sessionStorage.getItem("mm-v")) {
+        var o = origin(via);
+        sessionStorage.setItem("mm-v", "1"); sessionStorage.setItem("mm-o", o);
+        countEvent("visita", "-", o);
+      }
+    } catch (x) {}
+    // chegou na seção do case (1 vez por sessão)
+    var caseEl = $("#case");
+    if (caseEl && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); onceInSession("mm-c", function () { countEvent("case", "-", sessOrigin()); }); }
+      }, { threshold: .35 });
+      io.observe(caseEl);
+    }
     var id = location.hash.indexOf("#p-") === 0 ? location.hash.slice(3) : "";
     if (via && VIA[via] && byId(id)) countEvent("chegou", id, VIA[via]);
     // tira o ?via e o ?lang do endereço, para quem copiar a barra não levar junto
@@ -689,6 +710,25 @@
       history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
     }
   }
+
+  // Clique pra falar no WhatsApp: conta de onde da página saiu e, se o link não tem texto,
+  // já abre a conversa com a mensagem do portfólio (assim dá pra reconhecer no WhatsApp quem veio daqui).
+  function waLocal(a) {
+    if (a.closest(".dock")) return "dock";
+    if (a.closest("#menu, .menu")) return "menu";
+    if (a.closest("header")) return "topo";
+    if (a.closest("footer")) return "rodape";
+    var s = a.closest("section[id]");
+    return s ? s.id.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24) || "outro" : "outro";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/5511910254958"]');
+    if (!a) return;
+    if (a.href.indexOf("text=") < 0) {
+      a.href = "https://wa.me/5511910254958?text=" + encodeURIComponent(lang === "en" ? "Hi Matheus! I found you through your portfolio." : "Oi Matheus! Vim pelo seu portfólio.");
+    }
+    countEvent("whatsapp", waLocal(a), sessOrigin());
+  }, true);
 
   /* ---------- Lightbox ---------- */
   var lb = $("#lb"), lbImg = $("#lb-img"), lbDl = $("#lb-dl"), lbIdx = 0, lbList = [], lbDoc = null, lbOpener = null;
@@ -845,10 +885,19 @@
     var v = VIDEOS[id];
     if (!v || !window.MMPlayer) return;
     if (loopVid) loopVid.pause();
+    var ultimo = -1;
     window.MMPlayer.open({
       key: v.key, src: v.src, poster: v.poster, vertical: v.vertical, chapters: v.chapters, start: start,
       kicker: v.kicker[lang], title: v.title[lang],
-      onOpen: function () { updFab(); }, onClose: function () { root.classList.remove("lock"); updFab(); }
+      onOpen: function () { updFab(); }, onClose: function () { root.classList.remove("lock"); updFab(); },
+      // contador: 1 play por vídeo por sessão; "assistiu" marca cada trecho de 10% que passou tocando
+      // (pulo na barra não conta), pra ver até onde a pessoa foi
+      onPlay: function () { onceInSession("mm-p-" + id, function () { countEvent("play", id, sessOrigin()); }); },
+      onTime: function (tm, dur) {
+        var b = Math.min(9, Math.floor(tm / dur * 10));
+        if (ultimo >= 0 && (b === ultimo || b === ultimo + 1)) onceInSession("mm-w-" + id + "-" + b, function () { countEvent("assistiu", id, String((b + 1) * 10)); });
+        ultimo = b;
+      }
     });
   }
   $$("[data-play]").forEach(function (el) {

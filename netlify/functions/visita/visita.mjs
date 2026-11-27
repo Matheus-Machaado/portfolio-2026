@@ -1,4 +1,4 @@
-// Gerado por C:/projetos/marca-matheus/v3-noite/visitas/build.mjs. Não editar aqui.
+// Origem: C:/projetos/marca-matheus/v3-noite/visitas/build.mjs (gerador ficou no PC antigo; agora editado à mão).
 // Recebe um evento do portfólio e guarda como uma chave no Netlify Blobs.
 // Sem IP, sem cookie, sem identificador de pessoa: só dia, evento, projeto, canal e idioma.
 // A chave inteira é o dado (contar = listar chaves), então dois acessos ao mesmo tempo nunca
@@ -13,8 +13,17 @@ const ROBO = /bot|crawl|spider|slurp|facebookexternalhit|WhatsApp\/|HeadlessChro
 
 const vazio = (status) => new Response(null, { status });
 
+const VIDEOS = ["doc", "com"];
+const TRECHOS = ["10", "20", "30", "40", "50", "60", "70", "80", "90", "100"];
+
 function valido(e, p, m) {
   if (e === "visita") return p === "-" && ORIGENS.includes(m);
+  // case: chegou na seção do case | play: deu play num vídeo | assistiu: passou por um trecho de 10%
+  // whatsapp: clicou pra conversar (p = parte da página de onde saiu)
+  if (e === "case") return p === "-" && ORIGENS.includes(m);
+  if (e === "play") return VIDEOS.includes(p) && ORIGENS.includes(m);
+  if (e === "assistiu") return VIDEOS.includes(p) && TRECHOS.includes(m);
+  if (e === "whatsapp") return /^[a-z0-9-]{1,24}$/.test(p) && ORIGENS.includes(m);
   if (!IDS.includes(p)) return false;
   if (e === "projeto") return m === "-";
   if (e === "compartilhou" || e === "chegou") return CANAIS.includes(m);

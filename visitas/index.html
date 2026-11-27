@@ -99,7 +99,7 @@ details table { margin-top: 12px; }
     </div>
   </header>
   <div id="conteudo"><p class="msg">Carregando...</p></div>
-  <p class="note">Conta visitas (uma por sessão do navegador), projetos abertos, compartilhamentos e quem chegou por um link compartilhado. Não guarda IP, cookie nem nada que identifique quem visitou. Robôs e prévias de link não contam.</p>
+  <p class="note">Conta visitas (uma por sessão do navegador), quem chegou no case, deu play e até onde assistiu, cliques no WhatsApp, projetos abertos, compartilhamentos e quem chegou por um link compartilhado. Não guarda IP, cookie nem nada que identifique quem visitou. Robôs e prévias de link não contam.</p>
 </main>
 <script src="/scripts/dados.js"></script>
 <script>
@@ -111,6 +111,7 @@ details table { margin-top: 12px; }
   ((window.MM_DATA && window.MM_DATA.projects) || []).forEach(function (p) { NOMES[p.id] = p.title; });
   var ORIGEM = { direto: "Direto ou app de mensagem", google: "Google", busca: "Outras buscas", linkedin: "LinkedIn", whatsapp: "WhatsApp", instagram: "Instagram", github: "GitHub", outro: "Outros sites" };
   var CANAL = { whatsapp: "WhatsApp", linkedin: "LinkedIn", link: "Link copiado", nativo: "Compartilhar do celular" };
+  var LOCAL = { dock: "Botão flutuante", topo: "Topo do site", menu: "Menu", rodape: "Rodapé", inicio: "Início", sobre: "Sobre", "case": "Seção do case", projetos: "Projetos", servicos: "Serviços", "atendimento-ia": "Atendimento com IA", processo: "Processo", "primeiro-projeto": "Primeiro projeto", trajetoria: "Trajetória", tecnologias: "Tecnologias", contato: "Contato", outro: "Outro lugar" };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var fmt = function (n) { return n.toLocaleString("pt-BR"); };
 
@@ -193,6 +194,46 @@ details table { margin-top: 12px; }
       return "<tr><td>" + CANAL[c] + "</td>" + td(canais[c][0]) + td(canais[c][1]) + "</tr>";
     }).join("");
 
+    // ---- case em vídeo e WhatsApp ----
+    var td = function (n) { return '<td class="n' + (n ? "" : " zero") + '">' + fmt(n) + "</td>"; };
+    var pct = function (a, b) { return b ? Math.round(a / b * 100) + "%" : "-"; };
+    var viuCase = soma(L, function (l) { return l.e === "case"; });
+    var plays = function (v) { return soma(L, function (l) { return l.e === "play" && l.p === v; }); };
+    var trecho = function (v, m) { return soma(L, function (l) { return l.e === "assistiu" && l.p === v && l.m === m; }); };
+    var playDoc = plays("doc"), playCom = plays("com"), fimDoc = trecho("doc", "100");
+    var wa = soma(L, function (l) { return l.e === "whatsapp"; });
+
+    var funil = ["instagram", "linkedin", "whatsapp", "google", "direto", "busca", "github", "outro"].map(function (o) {
+      var c = function (f) { return soma(L, function (l) { return f(l) && l.m === o; }); };
+      var v = c(function (l) { return l.e === "visita"; }), cs = c(function (l) { return l.e === "case"; });
+      var p = c(function (l) { return l.e === "play"; }), w = c(function (l) { return l.e === "whatsapp"; });
+      return (v || cs || p || w) ? "<tr><td>" + ORIGEM[o] + "</td>" + td(v) + td(cs) + td(p) + td(w) + "</tr>" : "";
+    }).join("") || '<tr><td colspan="5" class="zero">Nada no período.</td></tr>';
+
+    var retencao = function (v) {
+      var base = plays(v);
+      if (!base) return '<p class="label" style="text-transform:none;letter-spacing:0">Ninguém deu play nesse vídeo no período.</p>';
+      return '<table><thead><tr><th>Trecho do vídeo</th><th class="n">Pessoas</th><th class="n">Dos plays</th></tr></thead><tbody>' +
+        ["10", "20", "30", "40", "50", "60", "70", "80", "90", "100"].map(function (m) {
+          var n = trecho(v, m), w = Math.min(100, n / base * 100);
+          return '<tr><td><div class="meter">' + (m - 10) + " a " + m + '%<span><i style="width:' + w + '%"></i></span></div></td>' + td(n) + '<td class="n">' + pct(n, base) + "</td></tr>";
+        }).join("") + "</tbody></table>";
+    };
+
+    var videoHtml =
+      '<section><h2>O case no portfólio</h2><p class="label">Quem chegou na seção do case, deu play, foi até o fim e chamou no WhatsApp.</p>' +
+      '<div class="tiles">' +
+        '<div class="tile"><span class="label">Viram o case</span><b>' + fmt(viuCase) + "</b><small>" + pct(viuCase, visitas) + " das visitas chegaram na seção</small></div>" +
+        '<div class="tile"><span class="label">Deram play</span><b>' + fmt(playDoc + playCom) + "</b><small>" + fmt(playDoc) + " no case completo, " + fmt(playCom) + " no comercial</small></div>" +
+        '<div class="tile"><span class="label">Viram até o fim</span><b>' + fmt(fimDoc) + "</b><small>" + pct(fimDoc, playDoc) + " de quem deu play no case completo</small></div>" +
+        '<div class="tile"><span class="label">Chamaram no WhatsApp</span><b>' + fmt(wa) + "</b><small>cliques pra conversar; a mensagem chega com \"Vim pelo seu portfólio\"</small></div>" +
+      "</div></section>" +
+      '<section><h2>De onde vieram, passo a passo</h2><div class="scroll"><table><thead><tr><th>Origem</th><th class="n">Visitas</th><th class="n">Viram o case</th><th class="n">Deram play</th><th class="n">WhatsApp</th></tr></thead><tbody>' + funil + "</tbody></table></div></section>" +
+      '<section class="cols"><div><h2>Até onde assistiram</h2><p class="label">Case completo. Cada linha conta quem passou por aquele trecho tocando (pular na barra não conta).</p>' + retencao("doc") + "</div>" +
+        '<div><h2>Comercial (60 s)</h2><p class="label">Mesma conta, no vídeo curto.</p>' + retencao("com") + "</div></section>" +
+      '<section class="cols">' + lista("De onde da página chamaram no WhatsApp", "Lugar", grupo(L, function (l) { return l.e === "whatsapp"; }, "p"), LOCAL) +
+        lista("Play por origem", "Origem", grupo(L, function (l) { return l.e === "play"; }, "m"), ORIGEM) + "</section>";
+
     box.innerHTML =
       '<div class="tiles">' +
         '<div class="tile"><span class="label">Visitas</span><b>' + fmt(visitas) + "</b><small>" + (visitas ? fmt(en) + " com o site em inglês" : "nos últimos " + dias + " dias") + "</small></div>" +
@@ -200,6 +241,7 @@ details table { margin-top: 12px; }
         '<div class="tile"><span class="label">Compartilhamentos</span><b>' + fmt(compart) + "</b><small>cliques em WhatsApp, LinkedIn, copiar ou compartilhar</small></div>" +
         '<div class="tile"><span class="label">Chegaram por link</span><b>' + fmt(chegou) + "</b><small>abriram um projeto por um link compartilhado</small></div>" +
       "</div>" +
+      videoHtml +
       "<section><h2>Visitas por dia</h2>" + grafico(serie) + "</section>" +
       '<section><h2>Por projeto</h2><div class="scroll"><table><thead><tr><th>Projeto</th><th class="n">Aberto</th><th class="n">Compartilhado</th><th class="n">Chegou por link</th></tr></thead><tbody>' + linhaProj + "</tbody></table></div></section>" +
       '<section class="cols">' +

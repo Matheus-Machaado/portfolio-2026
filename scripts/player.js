@@ -211,6 +211,10 @@
 
     ["play", "pause", "ended"].forEach(function (ev) { video.addEventListener(ev, function () { syncPlay(); showUi(); }); });
     video.addEventListener("timeupdate", render);
+    // avisa quem abriu o player (contador de visitas): primeiro play e o tempo assistido
+    video.addEventListener("playing", function () { if (opts && opts.onPlay) opts.onPlay(); });
+    video.addEventListener("timeupdate", function () { if (opts && opts.onTime && !video.paused && video.duration) opts.onTime(video.currentTime, video.duration); });
+    video.addEventListener("ended", function () { if (opts && opts.onTime && video.duration) opts.onTime(video.duration, video.duration); });
     video.addEventListener("progress", render);
     video.addEventListener("loadedmetadata", function () { $(".pl-dur").textContent = fmt(video.duration); ticks(); render(); });
     video.addEventListener("waiting", function () { el.classList.add("loading"); });

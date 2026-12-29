@@ -1,4 +1,3 @@
-/* Dados do portfólio: projetos e certificados. Editar aqui. */
 window.MM_DATA = {
  "projects": [
   {
@@ -1534,6 +1533,282 @@ window.MM_DATA = {
     "result_en": "Live at psy-trekking.com since October 2026. The agency presents its routes in four languages and has leads, costs and departures in a single dashboard.",
     "note": "As telas do painel e do card de reserva usam dados de demonstração.",
     "note_en": "Dashboard and booking card screens use demo data."
+   }
+  },
+  {
+   "id": "guetto-samba-show",
+   "title": "Guetto Samba Show",
+   "company": "Bateria de samba para festas, São Paulo",
+   "company_en": "Samba percussion band for parties, São Paulo",
+   "workType": "freelance",
+   "description": "Site com ficha de orçamento e painel para pedidos, agenda, conversas e equipe dos shows, com atendente de IA no WhatsApp em fase de teste.",
+   "description_en": "Website with a quote form and a dashboard for requests, calendar, chats and show crew, with an AI assistant on WhatsApp in testing.",
+   "fullDescription": "Site e painel de gestão do Guetto Samba Show, que leva bateria de escola de samba, passistas e pagode ao vivo para festas em São Paulo e região.",
+   "fullDescription_en": "Website and management dashboard for Guetto Samba Show, which brings a samba school percussion section, dancers and live pagode to parties in and around São Paulo.",
+   "technologies": [
+    "Next.js",
+    "TypeScript",
+    "Fastify",
+    "Prisma",
+    "PostgreSQL",
+    "WhatsApp",
+    "IA",
+    "Docker"
+   ],
+   "coverImage": "assets/img/projetos/guetto/v1/capa.webp",
+   "desktopImages": [
+    "assets/img/projetos/guetto/v1/d-inicio.webp",
+    "assets/img/projetos/guetto/v1/d-atracoes.webp",
+    "assets/img/projetos/guetto/v1/d-equipe.webp",
+    "assets/img/projetos/guetto/v1/d-galeria.webp",
+    "assets/img/projetos/guetto/v1/d-orcamento.webp",
+    "assets/img/projetos/guetto/v1/d-final.webp",
+    "assets/img/projetos/guetto/v1/d-painel-agenda.webp",
+    "assets/img/projetos/guetto/v1/d-painel-orcamento.webp",
+    "assets/img/projetos/guetto/v1/d-painel-equipe.webp"
+   ],
+   "mobileImages": [
+    "assets/img/projetos/guetto/v1/m-inicio.webp",
+    "assets/img/projetos/guetto/v1/m-atracoes.webp",
+    "assets/img/projetos/guetto/v1/m-equipe.webp",
+    "assets/img/projetos/guetto/v1/m-orcamento.webp",
+    "assets/img/projetos/guetto/v1/m-painel-conversa.webp",
+    "assets/img/projetos/guetto/v1/m-painel-orcamento.webp",
+    "assets/img/projetos/guetto/v1/m-painel-apresentacao.webp",
+    "assets/img/projetos/guetto/v1/m-painel-horarios.webp"
+   ],
+   "defaultView": "desktop",
+   "case": {
+    "lead": "Site e painel do Guetto Samba Show, que leva bateria de escola de samba, passistas e pagode ao vivo para festas. Quem visita conhece as atrações e monta o pedido em uma ficha curta. A equipe cuida do orçamento, da agenda e da escala de cada show num painel próprio.",
+    "lead_en": "Website and dashboard for Guetto Samba Show, which brings a samba school percussion section, dancers and live pagode to parties. Visitors get to know the acts and build their request in a short form. The team handles quotes, the calendar and the crew of each show in its own dashboard.",
+    "meta": [
+     {
+      "k": "Começo",
+      "k_en": "Started",
+      "v": "Novembro de 2026",
+      "v_en": "November 2026"
+     },
+     {
+      "k": "Situação",
+      "k_en": "Status",
+      "v": "Publicado, atendente do WhatsApp em teste",
+      "v_en": "Released, WhatsApp assistant in testing"
+     },
+     {
+      "k": "Papel",
+      "k_en": "Role",
+      "v": "Desenvolvimento completo",
+      "v_en": "End-to-end development"
+     },
+     {
+      "k": "Plataforma",
+      "k_en": "Platform",
+      "v": "Site e painel web",
+      "v_en": "Website and web dashboard"
+     }
+    ],
+    "cover": {
+     "src": "assets/img/projetos/guetto/v1/d-inicio.webp",
+     "kind": "desktop"
+    },
+    "highlights": [
+     {
+      "n": "19",
+      "l": "telas entre o site, o painel e a página de cada integrante",
+      "l_en": "screens across the website, the dashboard and each crew member's page"
+     },
+     {
+      "n": "163",
+      "l": "rotas de API por trás do site e do painel",
+      "l_en": "API endpoints behind the website and dashboard"
+     },
+     {
+      "n": "37",
+      "l": "tabelas no banco de dados",
+      "l_en": "database tables"
+     },
+     {
+      "n": "445",
+      "l": "testes automatizados no código",
+      "l_en": "automated tests in the codebase"
+     }
+    ],
+    "challengeTitle": "Da primeira mensagem ao dia do show, num lugar só.",
+    "challengeTitle_en": "From the first message to the day of the show, in one place.",
+    "challenge": "O Guetto Samba Show toca em casamentos, festas de 15 anos, aniversários e eventos de empresa. O site precisava passar a energia do show e explicar cada atração, com um caminho simples para pedir orçamento.\n\nNos bastidores, cada pedido traz data, cidade, número de convidados e atrações diferentes, e cada show envolve uma equipe que precisa saber onde e quando chegar.",
+    "challenge_en": "Guetto Samba Show plays at weddings, coming-of-age parties, birthdays and company events. The website had to carry the energy of the show and explain each act, with a simple path to request a quote.\n\nBehind the scenes, each request brings a different date, city, number of guests and set of acts, and each show involves a crew that needs to know where and when to arrive.",
+    "modulesTitle": "Um site para contratar e um painel para organizar os shows.",
+    "modulesTitle_en": "A website to book and a dashboard to run the shows.",
+    "modules": [
+     {
+      "t": "Um site com a cara da quadra",
+      "t_en": "A website with the feel of a samba hall",
+      "d": "A página apresenta as atrações, os tipos de festa, a equipe e uma galeria de fotos, na identidade do grupo.",
+      "d_en": "The page presents the acts, the kinds of party, the crew and a photo gallery, in the group's own identity.",
+      "items": [
+       "Bateria, passistas e pagode ao vivo, cada um com sua ficha",
+       "Galeria que amplia as fotos e perguntas frequentes",
+       "Atrações editadas no painel aparecem no site"
+      ],
+      "items_en": [
+       "Percussion, dancers and live pagode, each with its own card",
+       "Zoomable photo gallery and frequently asked questions",
+       "Acts edited in the dashboard show up on the website"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/guetto/v1/d-atracoes.webp",
+        "kind": "desktop"
+       },
+       {
+        "src": "assets/img/projetos/guetto/v1/m-equipe.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "Ficha de orçamento",
+      "t_en": "Quote request form",
+      "d": "A pessoa escolhe o tipo de festa, as atrações, o número de convidados, a data e a cidade, e segue para o WhatsApp com a mensagem pronta.",
+      "d_en": "Visitors pick the kind of party, the acts, the number of guests, the date and the city, then continue on WhatsApp with the message ready.",
+      "items": [
+       "Cidade escolhida de uma lista, com aviso fora da região atendida",
+       "Cada pedido ganha um código que liga a conversa ao painel"
+      ],
+      "items_en": [
+       "City picked from a list, with a notice outside the service area",
+       "Each request gets a code that ties the chat to the dashboard"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/guetto/v1/d-orcamento.webp",
+        "kind": "desktop"
+       },
+       {
+        "src": "assets/img/projetos/guetto/v1/m-orcamento.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "Pedidos e orçamento com aprovação",
+      "t_en": "Requests and quotes with approval",
+      "d": "Os dados da festa viram uma ficha no painel. O sistema sugere um valor, a equipe confere, ajusta e só então a proposta vai para o cliente.",
+      "d_en": "The party details become a record in the dashboard. The system suggests a price, the team checks and adjusts it, and only then does the proposal reach the customer.",
+      "items": [
+       "Funil do pedido novo ao show realizado",
+       "Prévia da mensagem antes de enviar",
+       "Lembrete de orçamento esperando resposta"
+      ],
+      "items_en": [
+       "Pipeline from new request to completed show",
+       "Message preview before sending",
+       "Reminders for quotes waiting on an answer"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/guetto/v1/d-painel-orcamento.webp",
+        "kind": "desktop"
+       },
+       {
+        "src": "assets/img/projetos/guetto/v1/m-painel-orcamento.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "Agenda dos shows",
+      "t_en": "Show calendar",
+      "d": "O calendário mostra datas fechadas, pré-reservas e folgas, e o grupo define em que dias e horários consegue tocar.",
+      "d_en": "The calendar shows confirmed dates, holds and days off, and the group sets the days and hours it can play.",
+      "items": [
+       "Pré-reserva com prazo para o sinal",
+       "Dias e horários por dia da semana e por atração"
+      ],
+      "items_en": [
+       "Date holds with a deadline for the deposit",
+       "Days and hours by weekday and by act"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/guetto/v1/d-painel-agenda.webp",
+        "kind": "desktop"
+       },
+       {
+        "src": "assets/img/projetos/guetto/v1/m-painel-horarios.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "Equipe de cada show",
+      "t_en": "The crew of each show",
+      "d": "Cada integrante tem função e cachê. A escala de cada festa é montada no painel e o integrante responde por uma página própria, sem instalar nada.",
+      "d_en": "Each member has a role and a fee. The line-up for each party is built in the dashboard and members answer on their own page, with nothing to install.",
+      "items": [
+       "Confirmação de presença e avisos pelo WhatsApp",
+       "Endereço com atalho para o mapa",
+       "Acompanhamento de quem está a caminho e quem chegou"
+      ],
+      "items_en": [
+       "Attendance confirmation and notices on WhatsApp",
+       "Address with a shortcut to maps",
+       "Tracking of who is on the way and who has arrived"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/guetto/v1/d-painel-equipe.webp",
+        "kind": "desktop"
+       }
+      ]
+     },
+     {
+      "t": "Atendente no WhatsApp, em teste",
+      "t_en": "WhatsApp assistant, in testing",
+      "d": "Um atendente com IA responde com as informações cadastradas, consulta a agenda, junta os dados da festa e passa para a equipe quando o assunto pede uma pessoa. Está em fase de teste.",
+      "d_en": "An AI assistant answers with the registered information, checks the calendar, gathers the party details and hands over to the team when a person is needed. It is in testing.",
+      "items": [
+       "Simulador para testar sem falar com cliente",
+       "Entende áudio e foto",
+       "A equipe assume a conversa quando quiser"
+      ],
+      "items_en": [
+       "Simulator to test without talking to customers",
+       "Understands audio and photos",
+       "The team can take over any chat"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/guetto/v1/m-painel-conversa.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "Apresentação de cada atração",
+      "t_en": "A presentation for each act",
+      "d": "O painel gera um PDF de apresentação a partir do cadastro da atração, com as fotos escolhidas pela equipe.",
+      "d_en": "The dashboard generates a presentation PDF from each act's record, with the photos the team chooses.",
+      "items": [
+       "PDF atualizado quando o cadastro muda",
+       "Arquivo próprio também pode ser anexado"
+      ],
+      "items_en": [
+       "PDF refreshed when the record changes",
+       "A custom file can also be attached"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/guetto/v1/m-painel-apresentacao.webp",
+        "kind": "mobile"
+       }
+      ]
+     }
+    ],
+    "result": "O site e o painel foram publicados em dezembro de 2026, com domínio próprio. O atendente do WhatsApp está em fase de teste.",
+    "result_en": "The website and dashboard were released in December 2026, on their own domain. The WhatsApp assistant is in testing.",
+    "note": "As telas do painel usam dados de demonstração.",
+    "note_en": "Dashboard screens use demo data."
    }
   },
   {

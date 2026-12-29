@@ -7,7 +7,7 @@ import { getStore } from "./blobs.mjs";
 
 const CANAIS = ["whatsapp", "linkedin", "link", "nativo"];
 const ORIGENS = ["direto", "google", "busca", "linkedin", "whatsapp", "instagram", "github", "outro"];
-const IDS = ["abdous-barber","to-na-porta","psy-trekking","casa-cheia"];
+const IDS = ["abdous-barber","to-na-porta","psy-trekking","guetto-samba-show","casa-cheia"];
 // robôs e prévias de link não contam como visita (inclui o navegador de teste sem tela)
 const ROBO = /bot|crawl|spider|slurp|facebookexternalhit|WhatsApp\/|HeadlessChrome|Lighthouse/i;
 

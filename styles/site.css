@@ -1927,3 +1927,14 @@ html.js .work-grid > li:not(.is-in) .wk-sh { opacity: 0; }
   #pd-demo { margin-inline: var(--gx) var(--gxr); }
 }
 @media (max-width: 360px) { .seg button { padding-inline: 10px; gap: 6px; } }
+
+/* Módulo com tela de computador e de celular juntas: o celular fica na moldura dele, ao lado, sem virar "janela". */
+.pc-mod.is-desktop .pc-mod-media:has(> .pc-shot.is-mobile) { grid-template-columns: minmax(0, 1fr) minmax(0, 210px); align-items: center; gap: clamp(20px, 2.6vw, 40px); }
+.pc-mod .pc-shot.is-mobile .shot-frame { border-radius: 26px; padding: 6px; background: #000; }
+.pc-mod .pc-shot.is-mobile .shot-frame::before { display: none; }
+.pc-mod .pc-shot.is-mobile .shot-frame img { border-radius: 21px; }
+@media (max-width: 720px) {
+  .pc-mod.is-desktop .pc-mod-media:has(> .pc-shot.is-mobile) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .pc-mod.is-desktop .pc-mod-media:has(> .pc-shot.is-mobile) .pc-shot.is-desktop { width: 100%; }
+  .pc-mod.is-desktop .pc-mod-media > .pc-shot.is-mobile { width: min(240px, 100%); }
+}

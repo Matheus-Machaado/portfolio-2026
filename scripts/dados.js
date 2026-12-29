@@ -34,21 +34,21 @@ window.MM_DATA = {
     "assets/img/projetos/abdous/v2/d-minha-conta.webp",
     "assets/img/projetos/abdous/v2/d-agendar.webp",
     "assets/img/projetos/abdous/v2/d-plano.webp",
-    "assets/img/projetos/abdous/v2/d-dashboard.webp",
+    "assets/img/projetos/abdous/v4/d-dashboard.webp",
     "assets/img/projetos/abdous/v2/d-agenda.webp",
     "assets/img/projetos/abdous/v2/d-fila.webp",
-    "assets/img/projetos/abdous/v2/d-comandas.webp",
+    "assets/img/projetos/abdous/v4/d-comandas.webp",
     "assets/img/projetos/abdous/v2/d-comanda-detalhe.webp",
-    "assets/img/projetos/abdous/v2/d-caixa.webp",
+    "assets/img/projetos/abdous/v4/d-caixa.webp",
     "assets/img/projetos/abdous/v2/d-cliente-ficha.webp",
     "assets/img/projetos/abdous/v2/d-planos.webp",
-    "assets/img/projetos/abdous/v2/d-assinaturas.webp",
-    "assets/img/projetos/abdous/v2/d-financeiro.webp",
-    "assets/img/projetos/abdous/v2/d-dre.webp",
-    "assets/img/projetos/abdous/v2/d-livro-caixa.webp",
-    "assets/img/projetos/abdous/v2/d-por-profissional.webp",
+    "assets/img/projetos/abdous/v4/d-assinaturas.webp",
+    "assets/img/projetos/abdous/v4/d-financeiro.webp",
+    "assets/img/projetos/abdous/v4/d-dre.webp",
+    "assets/img/projetos/abdous/v4/d-livro-caixa.webp",
+    "assets/img/projetos/abdous/v4/d-por-profissional.webp",
     "assets/img/projetos/abdous/v2/d-mapa-de-calor.webp",
-    "assets/img/projetos/abdous/v2/d-rankings.webp",
+    "assets/img/projetos/abdous/v4/d-rankings.webp",
     "assets/img/projetos/abdous/v2/d-campanhas.webp",
     "assets/img/projetos/abdous/v2/d-bot-studio.webp",
     "assets/img/projetos/abdous/v2/d-desempenho-bot.webp",
@@ -75,7 +75,7 @@ window.MM_DATA = {
     "assets/img/projetos/abdous/v2/m-catalogo.webp",
     "assets/img/projetos/abdous/v2/m-produto.webp",
     "assets/img/projetos/abdous/v2/m-carrinho.webp",
-    "assets/img/projetos/abdous/v2/m-painel-dashboard.webp",
+    "assets/img/projetos/abdous/v4/m-painel-dashboard.webp",
     "assets/img/projetos/abdous/v2/m-painel-agenda.webp",
     "assets/img/projetos/abdous/v2/m-painel-fila.webp",
     "assets/img/projetos/abdous/v2/m-painel-financeiro.webp",
@@ -85,7 +85,7 @@ window.MM_DATA = {
    "tabletImages": [
     "assets/img/projetos/abdous/v2/t-landing-hero.webp",
     "assets/img/projetos/abdous/v2/t-agenda.webp",
-    "assets/img/projetos/abdous/v2/t-dashboard.webp"
+    "assets/img/projetos/abdous/v4/t-dashboard.webp"
    ],
    "case": {
     "lead": "Sistema completo da Abdou's Barber, barbearia de assinatura em Guarulhos. O cliente agenda, paga, acompanha o plano e tira dúvida pelo celular, e o dono acompanha agenda, caixa, financeiro e marketing num lugar só.",
@@ -347,7 +347,7 @@ window.MM_DATA = {
       ],
       "shots": [
        {
-        "src": "assets/img/projetos/abdous/v2/d-dre.webp",
+        "src": "assets/img/projetos/abdous/v4/d-dre.webp",
         "kind": "desktop"
        }
       ]
@@ -383,14 +383,16 @@ window.MM_DATA = {
        "Travas que impedem a IA de inventar horário ou pagamento",
        "Entende áudio e imagem, inclusive comprovante",
        "Mais de um provedor de IA, com troca automática e medição de custo",
-       "Conversas no painel com áudio, fotos, reações e busca",
+       "Conversa completa no painel: áudio, foto, figurinha, enquete, reação e edição",
+       "Etiquetas, mensagem fixada, favoritas e busca em todas as conversas",
        "Relatório semanal para o dono pelo WhatsApp"
       ],
       "items_en": [
        "Guardrails that stop the AI from inventing slots or payments",
        "Understands audio and images, including receipts",
        "More than one AI provider, with automatic fallback and cost tracking",
-       "Chats in the dashboard with audio, photos, reactions and search",
+       "Full chat in the dashboard: audio, photos, stickers, polls, reactions and editing",
+       "Labels, pinned and starred messages, and search across every chat",
        "Weekly report to the owner on WhatsApp"
       ],
       "shots": [
@@ -441,7 +443,7 @@ window.MM_DATA = {
       ],
       "shots": [
        {
-        "src": "assets/img/projetos/abdous/v2/m-painel-dashboard.webp",
+        "src": "assets/img/projetos/abdous/v4/m-painel-dashboard.webp",
         "kind": "mobile"
        },
        {
@@ -877,16 +879,26 @@ window.MM_DATA = {
       "d": "O robô responde o cliente no WhatsApp da loja, manda o link do cardápio, acompanha o pedido e chama a equipe quando precisa. Está em teste com a primeira loja.",
       "d_en": "The assistant answers customers on the store WhatsApp, sends the menu link, follows the order and calls staff when needed. It is in testing with the first store.",
       "items": [
-       "Conversas no painel com áudio, fotos, reações e busca",
+       "Conversa completa no painel: áudio, foto, figurinha, enquete, reação e edição",
+       "Etiquetas, mensagem fixada, favoritas e busca em todas as conversas",
+       "Pedido montado sem sair da conversa",
        "A equipe assume a conversa e devolve quando quiser",
        "Preço, pedido e horário conferidos no sistema antes de enviar",
        "Campanhas, cupons e anúncios no mesmo painel"
       ],
       "items_en": [
-       "Chats in the dashboard with audio, photos, reactions and search",
+       "Full chat in the dashboard: audio, photos, stickers, polls, reactions and editing",
+       "Labels, pinned and starred messages, and search across every chat",
+       "Orders built without leaving the chat",
        "Staff can take over a chat and hand it back",
        "Prices, orders and hours checked against the system before sending",
        "Campaigns, coupons and ads in the same dashboard"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/tonaporta/v4/m-loja-conversa.webp",
+        "kind": "mobile"
+       }
       ]
      },
      {
@@ -1181,15 +1193,15 @@ window.MM_DATA = {
     "assets/img/projetos/psy/v2/d-idioma-fr.webp",
     "assets/img/projetos/psy/v2/d-idioma-en.webp",
     "assets/img/projetos/psy/v2/d-painel-login.webp",
-    "assets/img/projetos/psy/v2/d-painel-inicio.webp?v=2",
+    "assets/img/projetos/psy/v4/d-painel-inicio.webp",
     "assets/img/projetos/psy/v2/d-painel-leads.webp?v=2",
-    "assets/img/projetos/psy/v2/d-painel-lead-aberto.webp?v=2",
+    "assets/img/projetos/psy/v4/d-painel-lead-aberto.webp",
     "assets/img/projetos/psy/v2/d-painel-roteiro-dia-a-dia.webp?v=2",
     "assets/img/projetos/psy/v2/d-painel-roteiro-mapa.webp?v=2",
-    "assets/img/projetos/psy/v2/d-painel-roteiro-custos.webp?v=2",
+    "assets/img/projetos/psy/v4/d-painel-roteiro-custos.webp",
     "assets/img/projetos/psy/v2/d-painel-roteiro-idiomas.webp?v=2",
     "assets/img/projetos/psy/v2/d-painel-tarefas.webp?v=2",
-    "assets/img/projetos/psy/v2/d-painel-custos.webp?v=2"
+    "assets/img/projetos/psy/v4/d-painel-custos.webp"
    ],
    "mobileImages": [
     "assets/img/projetos/psy/v2/m-home-hero.webp",
@@ -1200,8 +1212,8 @@ window.MM_DATA = {
     "assets/img/projetos/psy/v2/m-reserva-card.webp",
     "assets/img/projetos/psy/v2/m-reserva-barra.webp",
     "assets/img/projetos/psy/v2/m-galeria.webp",
-    "assets/img/projetos/psy/v2/m-painel-inicio.webp?v=2",
-    "assets/img/projetos/psy/v2/m-painel-lead.webp?v=2",
+    "assets/img/projetos/psy/v4/m-painel-inicio.webp",
+    "assets/img/projetos/psy/v4/m-painel-lead.webp",
     "assets/img/projetos/psy/v2/m-painel-tarefas.webp?v=2"
    ],
    "defaultView": "desktop",
@@ -1436,14 +1448,24 @@ window.MM_DATA = {
       "d": "Um bot responde no WhatsApp com os dados reais dos roteiros. Antes de enviar, o sistema confere a resposta e corrige valor, data, vaga ou link que não existem. A equipe assume a conversa quando quiser.",
       "d_en": "A bot answers on WhatsApp using the real route data. Before sending, the system checks the reply and fixes any price, date, spot or link that doesn't exist. The team can take over at any time.",
       "items": [
+       "Conversa completa no painel: áudio com transcrição, foto, figurinha, enquete e reação",
+       "Etiquetas, mensagem fixada, favoritas e busca em todas as conversas",
        "Simulador para testar o bot sem falar com cliente",
        "Transcrição de áudio e leitura de imagens e PDFs",
        "Mais de um provedor de IA, com troca automática entre eles"
       ],
       "items_en": [
+       "Full chat in the dashboard: transcribed audio, photos, stickers, polls and reactions",
+       "Labels, pinned and starred messages, and search across every chat",
        "Simulator to test the bot without talking to customers",
        "Audio transcription and reading of images and PDFs",
        "More than one AI provider, with automatic fallback"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/psy/v4/m-painel-conversa.webp",
+        "kind": "mobile"
+       }
       ]
      },
      {
@@ -1483,7 +1505,7 @@ window.MM_DATA = {
       ],
       "shots": [
        {
-        "src": "assets/img/projetos/psy/v2/d-painel-roteiro-custos.webp?v=2",
+        "src": "assets/img/projetos/psy/v4/d-painel-roteiro-custos.webp",
         "kind": "desktop"
        }
       ]
@@ -1507,7 +1529,7 @@ window.MM_DATA = {
       ],
       "shots": [
        {
-        "src": "assets/img/projetos/psy/v2/m-painel-inicio.webp?v=2",
+        "src": "assets/img/projetos/psy/v4/m-painel-inicio.webp",
         "kind": "mobile"
        },
        {
@@ -1543,6 +1565,9 @@ window.MM_DATA = {
     "IA",
     "Docker"
    ],
+   "liveUrl": "https://www.instagram.com/guettosambashow/",
+   "liveLabel": "Ver no Instagram",
+   "liveLabel_en": "See on Instagram",
    "coverImage": "assets/img/projetos/guetto/v1/capa.webp",
    "desktopImages": [
     "assets/img/projetos/guetto/v1/d-inicio.webp",

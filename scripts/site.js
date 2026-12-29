@@ -553,6 +553,7 @@
     $("#pd-tags").innerHTML = (p.technologies || []).map(function (x) { return "<li>" + (lang === "en" && x === "IA" ? "AI" : x) + "</li>"; }).join("");
     var live = $("#pd-live");
     live.hidden = !p.liveUrl; if (p.liveUrl) live.href = p.liveUrl;
+    live.querySelector("span").textContent = L(p, "liveLabel") || (lang === "en" ? "Visit the live site" : "Ver o site no ar");
     var nd = images(p, "desktop").length, nt = images(p, "tablet").length, nm = images(p, "mobile").length;
     $("#pd-n-desktop").textContent = nd; $("#pd-n-tablet").textContent = nt; $("#pd-n-mobile").textContent = nm;
     seg.querySelector('[data-view="desktop"]').hidden = !nd;

@@ -1046,7 +1046,7 @@ window.MM_DATA = {
        "t_en": "How it all started",
        "tag": "A ideia",
        "tag_en": "The idea",
-       "cover": "assets/img/projetos/to-na-porta/v3/ep1-capa.webp",
+       "cover": "assets/img/projetos/to-na-porta/v4/ep1-capa.webp",
        "d": "De São Paulo à Chapada Diamantina: de onde veio a ideia de criar um delivery para uma cidade inteira.",
        "d_en": "From São Paulo to Chapada Diamantina: where the idea of building a delivery app for a whole town came from.",
        "duration": "8:39",
@@ -1115,7 +1115,7 @@ window.MM_DATA = {
        "t_en": "The face of the app",
        "tag": "O personagem",
        "tag_en": "The character",
-       "cover": "assets/img/projetos/to-na-porta/v3/ep2-capa.webp"
+       "cover": "assets/img/projetos/to-na-porta/v4/ep2-capa.webp"
       },
       {
        "n": 3,
@@ -1123,7 +1123,7 @@ window.MM_DATA = {
        "t_en": "In the palm of your hand",
        "tag": "O aplicativo",
        "tag_en": "The app",
-       "cover": "assets/img/projetos/to-na-porta/v3/ep3-capa.webp"
+       "cover": "assets/img/projetos/to-na-porta/v4/ep3-capa.webp"
       },
       {
        "n": 4,
@@ -1131,7 +1131,7 @@ window.MM_DATA = {
        "t_en": "Inside the kitchen",
        "tag": "A loja",
        "tag_en": "The store",
-       "cover": "assets/img/projetos/to-na-porta/v3/ep4-capa.webp"
+       "cover": "assets/img/projetos/to-na-porta/v4/ep4-capa.webp"
       },
       {
        "n": 5,
@@ -1139,7 +1139,7 @@ window.MM_DATA = {
        "t_en": "Out for delivery",
        "tag": "O caminho",
        "tag_en": "The route",
-       "cover": "assets/img/projetos/to-na-porta/v3/ep5-capa.webp"
+       "cover": "assets/img/projetos/to-na-porta/v4/ep5-capa.webp"
       },
       {
        "n": 6,
@@ -1147,7 +1147,7 @@ window.MM_DATA = {
        "t_en": "The town on the map",
        "tag": "Lençóis",
        "tag_en": "Lençóis",
-       "cover": "assets/img/projetos/to-na-porta/v3/ep6-capa.webp"
+       "cover": "assets/img/projetos/to-na-porta/v4/ep6-capa.webp"
       }
      ]
     }

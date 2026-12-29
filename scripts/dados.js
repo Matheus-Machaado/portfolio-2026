@@ -547,11 +547,8 @@ window.MM_DATA = {
     "assets/img/projetos/tonaporta/v3/m-ios-pagamento.webp",
     "assets/img/projetos/tonaporta/v3/m-ios-busca.webp",
     "assets/img/projetos/tonaporta/v3/m-ios-perto.webp",
-    "assets/img/projetos/tonaporta/v3/m-android-cardapio.webp",
-    "assets/img/projetos/tonaporta/v3/m-android-loja-pedidos.webp",
     "assets/img/projetos/tonaporta/v3/m-android-loja-pedido-novo.webp",
     "assets/img/projetos/tonaporta/v3/m-android-cozinha.webp",
-    "assets/img/projetos/tonaporta/v3/m-android-gestao.webp",
     "assets/img/projetos/tonaporta/v3/m-android-loja-cardapio.webp",
     "assets/img/projetos/tonaporta/v3/m-android-entregador.webp",
     "assets/img/projetos/tonaporta/v3/m-android-qr.webp",
@@ -1004,7 +1001,7 @@ window.MM_DATA = {
         "kind": "mobile"
        },
        {
-        "src": "assets/img/projetos/tonaporta/v3/m-android-loja-pedidos.webp",
+        "src": "assets/img/projetos/tonaporta/v3/m-android-loja-cardapio.webp",
         "kind": "mobile"
        }
       ]
@@ -1051,8 +1048,8 @@ window.MM_DATA = {
        "tag": "A ideia",
        "tag_en": "The idea",
        "cover": "assets/img/projetos/to-na-porta/v3/ep1-capa.webp",
-       "d": "Da demissão em São Paulo à mudança para a Chapada Diamantina: de onde veio a ideia do app.",
-       "d_en": "From losing a job in São Paulo to moving to Chapada Diamantina: where the idea for the app came from.",
+       "d": "De São Paulo à Chapada Diamantina: de onde veio a ideia de criar um delivery para uma cidade inteira.",
+       "d_en": "From São Paulo to Chapada Diamantina: where the idea of building a delivery app for a whole town came from.",
        "duration": "8:39",
        "src": "assets/video/tonaporta-ep1/master.m3u8",
        "chapters": [

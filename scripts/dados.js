@@ -59,6 +59,8 @@ window.MM_DATA = {
    ],
    "mobileImages": [
     "assets/img/projetos/abdous/v2/m-landing-hero.webp",
+    "assets/img/projetos/abdous/v3/m-entrar.webp",
+    "assets/img/projetos/abdous/v3/m-promocao.webp",
     "assets/img/projetos/abdous/v2/m-minha-conta.webp",
     "assets/img/projetos/abdous/v2/m-agendar-servicos.webp",
     "assets/img/projetos/abdous/v2/m-agendar-profissional.webp",
@@ -120,22 +122,22 @@ window.MM_DATA = {
     },
     "highlights": [
      {
-      "n": "87",
+      "n": "99",
       "l": "telas entre site, área do cliente e painel",
       "l_en": "screens across website, customer area and dashboard"
      },
      {
-      "n": "417",
+      "n": "634",
       "l": "rotas de API",
       "l_en": "API endpoints"
      },
      {
-      "n": "86",
+      "n": "132",
       "l": "tabelas no banco de dados",
       "l_en": "database tables"
      },
      {
-      "n": "31",
+      "n": "39",
       "l": "rotinas automáticas no servidor",
       "l_en": "automated server jobs"
      }
@@ -171,6 +173,28 @@ window.MM_DATA = {
        },
        {
         "src": "assets/img/projetos/abdous/v2/m-agendar-horario.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "Preço por profissional e promoções com prazo",
+      "t_en": "Per-barber prices and time-limited offers",
+      "d": "Cada profissional pode ter o próprio preço e a própria duração para um serviço. O dono cria promoções com data para acabar, e agenda, cobrança e robô usam o mesmo valor.",
+      "d_en": "Each barber can have their own price and duration for a service. The owner creates offers with an end date, and booking, billing and assistant use the same value.",
+      "items": [
+       "Preço antigo riscado e validade na tela de agendamento",
+       "Dias da semana em que cada plano vale",
+       "Resumo do plano no painel"
+      ],
+      "items_en": [
+       "Old price struck through and end date on the booking screen",
+       "Weekdays on which each plan applies",
+       "Plan summary in the dashboard"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/abdous/v3/m-promocao.webp",
         "kind": "mobile"
        }
       ]
@@ -306,16 +330,18 @@ window.MM_DATA = {
      {
       "t": "Financeiro completo",
       "t_en": "Complete finances",
-      "d": "São 11 telas financeiras: livro caixa, despesas e contas a pagar, demonstrativo de resultado, fechamento mensal e comissões por profissional. O dono vê o que entra, o que sai e o lucro real do período.",
-      "d_en": "There are 11 finance screens: cash book, expenses and bills, income statement, monthly closing and commissions per barber. The owner sees what comes in, what goes out and the real profit for the period.",
+      "d": "São 12 telas financeiras: livro caixa, despesas e contas a pagar, demonstrativo de resultado, fechamento mensal e o relatório de cada profissional. O dono vê o que entra, o que sai e o lucro do período.",
+      "d_en": "There are 12 finance screens: cash book, expenses and bills, income statement, monthly closing and a report for each barber. The owner sees what comes in, what goes out and the profit for the period.",
       "items": [
        "Separação entre pessoal e profissional",
+       "Relatório do mês por profissional, com extrato e PDF",
        "Clientes em débito, com cobrança em lote pelo WhatsApp",
        "Comprovantes enviados no WhatsApp lidos pela IA",
        "Exportação para CSV"
       ],
       "items_en": [
        "Personal and business expenses kept apart",
+       "Monthly report per barber, with statement and PDF",
        "Customers in debt, with bulk WhatsApp reminders",
        "Receipts sent on WhatsApp read by AI",
        "CSV export"
@@ -335,12 +361,12 @@ window.MM_DATA = {
       "items": [
        "Campanhas de WhatsApp por segmento, com prévia e envio de teste",
        "Automações de aniversário, clientes sumidos, pós-atendimento e carrinho abandonado",
-       "Fidelidade, vale-presente e pesquisa de satisfação"
+       "Vale-presente e pesquisa de satisfação"
       ],
       "items_en": [
        "WhatsApp campaigns by segment, with preview and test send",
        "Automations for birthdays, lapsed customers, post-visit follow-up and abandoned checkout",
-       "Loyalty, gift cards and satisfaction surveys"
+       "Gift cards and satisfaction surveys"
       ],
       "shots": [
        {
@@ -355,17 +381,17 @@ window.MM_DATA = {
       "d": "A assistente responde na hora, a qualquer horário, e faz de verdade o que promete: agenda, cancela, remarca, vende e manda o link de pagamento. O dono ajusta o jeito de falar, treina e testa tudo antes no Bot Studio.",
       "d_en": "The assistant answers right away, at any hour, and actually does what it promises: books, cancels, reschedules, sells and sends the payment link. The owner tunes its tone, trains it and tests everything first in the Bot Studio.",
       "items": [
-       "Travas que impedem a IA de inventar horário ou pagamento, com registro de cada correção",
+       "Travas que impedem a IA de inventar horário ou pagamento",
        "Entende áudio e imagem, inclusive comprovante",
        "Mais de um provedor de IA, com troca automática e medição de custo",
-       "Tela de desempenho com autonomia, erros corrigidos e tempo de resposta",
+       "Conversas no painel com áudio, fotos, reações e busca",
        "Relatório semanal para o dono pelo WhatsApp"
       ],
       "items_en": [
-       "Guardrails that stop the AI from inventing slots or payments, with each correction logged",
+       "Guardrails that stop the AI from inventing slots or payments",
        "Understands audio and images, including receipts",
        "More than one AI provider, with automatic fallback and cost tracking",
-       "Performance screen with autonomy, fixed errors and response time",
+       "Chats in the dashboard with audio, photos, reactions and search",
        "Weekly report to the owner on WhatsApp"
       ],
       "shots": [
@@ -406,13 +432,13 @@ window.MM_DATA = {
        "Barra inferior com avisos atualizados sozinhos",
        "Notificações em tempo real",
        "Busca rápida no computador com Ctrl+K",
-       "25 passeios guiados para aprender a usar"
+       "27 passeios guiados para aprender a usar"
       ],
       "items_en": [
        "Bottom bar with auto-updating badges",
        "Real-time notifications",
        "Quick search on desktop with Ctrl+K",
-       "25 guided tours to learn the system"
+       "27 guided tours to learn the system"
       ],
       "shots": [
        {
@@ -431,18 +457,24 @@ window.MM_DATA = {
       "d": "Um sistema que guarda dados de clientes e dinheiro precisa de cuidado. O acesso é protegido em várias camadas, e a base foi feita para atender mais de uma barbearia, com módulos liberados por plano.",
       "d_en": "A system that holds customer data and money needs care. Access is protected in layers, and the foundation was built to serve more than one barbershop, with modules unlocked by plan.",
       "items": [
-       "Login com rosto ou digital e código em aparelho novo",
+       "Entrar com Google, Apple, QR code pelo celular, rosto ou digital",
        "Sessões renovadas com detecção de reuso e checagem de senha vazada",
-       "4 papéis e 17 permissões configuráveis",
+       "4 papéis e 19 permissões configuráveis",
        "Exportação e exclusão de dados do cliente, conforme a LGPD",
        "Credenciais cifradas no banco e limite de tentativas nas rotas"
       ],
       "items_en": [
-       "Face or fingerprint login and codes on new devices",
+       "Sign in with Google, Apple, a phone QR code, face or fingerprint",
        "Session rotation with reuse detection and leaked-password checks",
-       "4 roles and 17 configurable permissions",
+       "4 roles and 19 configurable permissions",
        "Customer data export and deletion, in line with LGPD",
        "Encrypted credentials and rate limiting"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/abdous/v3/m-entrar.webp",
+        "kind": "mobile"
+       }
       ]
      }
     ],
@@ -458,10 +490,10 @@ window.MM_DATA = {
    "company": "Delivery em Lençóis, Chapada Diamantina",
    "company_en": "Food delivery in Lençóis, Chapada Diamantina",
    "workType": "personal",
-   "description": "App de delivery feito para Lençóis, na Bahia, com cliente, loja, cozinha, salão com mesas e entregador em tempo real, além de app para Android e iPhone.",
-   "description_en": "Delivery app built for Lençóis, Bahia, with customer, store, kitchen, table service and courier in real time, plus Android and iPhone apps.",
+   "description": "App de delivery feito para Lençóis, na Bahia: cliente, loja, cozinha, mesas e entregador em tempo real, cardápio em vídeo, atendente no WhatsApp e app de celular.",
+   "description_en": "Delivery app built for Lençóis, Bahia: customer, store, kitchen, tables and courier in real time, video menu, WhatsApp assistant and phone app.",
    "fullDescription": "App de delivery feito para Lençóis, na Chapada Diamantina, do pedido do cliente à entrega na porta.",
-   "fullDescription_en": "Delivery app built for Lençóis, in Chapada Diamantina, from the customer's order to the doorstep.",
+   "fullDescription_en": "Delivery app built for Lençóis, in Chapada Diamantina, from the customer order to the delivery at the door.",
    "technologies": [
     "Next.js",
     "TypeScript",
@@ -471,14 +503,18 @@ window.MM_DATA = {
     "WebSocket",
     "Mercado Pago",
     "Capacitor",
+    "SwiftUI",
+    "Kotlin",
     "OpenStreetMap",
-    "WhatsApp"
+    "WhatsApp",
+    "IA"
    ],
    "liveUrl": "https://tonaporta.app",
    "coverImage": "assets/img/projetos/tonaporta/capa.webp",
    "desktopImages": [
-    "assets/img/projetos/tonaporta/v2/d-vitrine.webp",
-    "assets/img/projetos/tonaporta/v2/d-loja-cliente.webp",
+    "assets/img/projetos/tonaporta/v3/d-inicio.webp",
+    "assets/img/projetos/tonaporta/v3/d-loja.webp",
+    "assets/img/projetos/tonaporta/v3/d-telinha.webp",
     "assets/img/projetos/tonaporta/v2/d-loja-fila-pedidos.webp",
     "assets/img/projetos/tonaporta/v2/d-loja-entrega-mapa.webp",
     "assets/img/projetos/tonaporta/v2/d-loja-cozinha.webp",
@@ -498,26 +534,37 @@ window.MM_DATA = {
     "assets/img/projetos/tonaporta/v2/d-admin-atendimento.webp"
    ],
    "mobileImages": [
-    "assets/img/projetos/tonaporta/v2/m-vitrine.webp",
-    "assets/img/projetos/tonaporta/v2/m-inicio-pedido-ativo.webp",
-    "assets/img/projetos/tonaporta/v2/m-busca.webp",
-    "assets/img/projetos/tonaporta/v2/m-loja-cardapio.webp",
-    "assets/img/projetos/tonaporta/v2/m-loja-lista.webp",
+    "assets/img/projetos/tonaporta/v3/m-inicio.webp",
+    "assets/img/projetos/tonaporta/v3/m-loja.webp",
+    "assets/img/projetos/tonaporta/v3/m-prato-em-video.webp",
+    "assets/img/projetos/tonaporta/v3/m-perto.webp",
+    "assets/img/projetos/tonaporta/v3/m-mesa.webp",
+    "assets/img/projetos/tonaporta/v3/m-ios-inicio.webp",
+    "assets/img/projetos/tonaporta/v3/m-ios-destaques.webp",
+    "assets/img/projetos/tonaporta/v3/m-ios-loja.webp",
+    "assets/img/projetos/tonaporta/v3/m-ios-produto.webp",
+    "assets/img/projetos/tonaporta/v3/m-ios-opcoes.webp",
+    "assets/img/projetos/tonaporta/v3/m-ios-pagamento.webp",
+    "assets/img/projetos/tonaporta/v3/m-ios-busca.webp",
+    "assets/img/projetos/tonaporta/v3/m-ios-perto.webp",
+    "assets/img/projetos/tonaporta/v3/m-android-cardapio.webp",
+    "assets/img/projetos/tonaporta/v3/m-android-loja-pedidos.webp",
+    "assets/img/projetos/tonaporta/v3/m-android-loja-pedido-novo.webp",
+    "assets/img/projetos/tonaporta/v3/m-android-cozinha.webp",
+    "assets/img/projetos/tonaporta/v3/m-android-gestao.webp",
+    "assets/img/projetos/tonaporta/v3/m-android-loja-cardapio.webp",
+    "assets/img/projetos/tonaporta/v3/m-android-entregador.webp",
+    "assets/img/projetos/tonaporta/v3/m-android-qr.webp",
     "assets/img/projetos/tonaporta/v2/m-item-complementos.webp",
     "assets/img/projetos/tonaporta/v2/m-sacola-pagamento.webp",
     "assets/img/projetos/tonaporta/v2/m-dividir-conta.webp",
     "assets/img/projetos/tonaporta/v2/m-endereco-mapa.webp",
-    "assets/img/projetos/tonaporta/v2/m-endereco-aprendido.webp",
     "assets/img/projetos/tonaporta/v2/m-acompanhamento.webp",
     "assets/img/projetos/tonaporta/v2/m-acompanhamento-codigo.webp",
-    "assets/img/projetos/tonaporta/v2/m-pedidos.webp",
-    "assets/img/projetos/tonaporta/v2/m-mesa-cardapio.webp",
     "assets/img/projetos/tonaporta/v2/m-mesa-conta.webp",
     "assets/img/projetos/tonaporta/v2/m-entregador-alerta.webp",
-    "assets/img/projetos/tonaporta/v2/m-entregador-lista.webp",
     "assets/img/projetos/tonaporta/v2/m-entregador-rota.webp",
     "assets/img/projetos/tonaporta/v2/m-entregador-historico.webp",
-    "assets/img/projetos/tonaporta/v2/m-loja-fila-pedidos.webp",
     "assets/img/projetos/tonaporta/v2/m-salao-comanda.webp"
    ],
    "defaultView": "mobile",
@@ -527,19 +574,20 @@ window.MM_DATA = {
     "assets/img/projetos/tonaporta/v2/t-salao-mesas.webp"
    ],
    "case": {
-    "lead": "App de delivery feito para Lençóis, na Chapada Diamantina. Liga cliente, loja, cozinha e entregador em tempo real, do pedido até a porta, e também atende as mesas do salão pelo QR code.",
-    "lead_en": "Delivery app built for Lençóis, in Chapada Diamantina. It connects customer, store, kitchen and courier in real time, from the order to the door, and also serves dine-in tables through QR codes.",
+    "lead": "App de delivery feito para Lençóis, na Chapada Diamantina. Liga cliente, loja, cozinha e entregador em tempo real, do pedido até a porta, e também cuida das mesas, do balcão e do atendimento no WhatsApp. Está no ar em teste com a primeira loja, e a construção é contada numa série em vídeo.",
+    "lead_en": "Delivery app built for Lençóis, in Chapada Diamantina. It connects customer, store, kitchen and courier in real time, from the order to the door, and also handles tables, the counter and WhatsApp service. It is live, in testing with its first store, and the build is told in a video series.",
     "meta": [
      {
-      "k": "Ano",
-      "k_en": "Year",
-      "v": "2026"
+      "k": "Começo",
+      "k_en": "Started",
+      "v": "Outubro de 2026",
+      "v_en": "October 2026"
      },
      {
-      "k": "Prazo",
-      "k_en": "Timeline",
-      "v": "3 semanas até aqui",
-      "v_en": "3 weeks so far"
+      "k": "Situação",
+      "k_en": "Status",
+      "v": "No ar, em teste com a primeira loja",
+      "v_en": "Live, in testing with the first store"
      },
      {
       "k": "Papel",
@@ -550,34 +598,34 @@ window.MM_DATA = {
      {
       "k": "Plataforma",
       "k_en": "Platform",
-      "v": "Web, Android e iPhone",
-      "v_en": "Web, Android and iPhone"
+      "v": "Web, iPhone e Android",
+      "v_en": "Web, iPhone and Android"
      }
     ],
     "cover": {
-     "src": "assets/img/projetos/tonaporta/v2/d-vitrine.webp",
+     "src": "assets/img/projetos/tonaporta/v3/d-loja.webp",
      "kind": "desktop"
     },
     "highlights": [
      {
-      "n": "48",
-      "l": "telas entre cliente, loja, entregador e suporte",
-      "l_en": "screens across customer, store, courier and support"
+      "n": "86",
+      "l": "telas no site e nos painéis",
+      "l_en": "screens across the website and dashboards"
      },
      {
-      "n": "304",
+      "n": "804",
       "l": "rotas de API, mais um canal em tempo real",
       "l_en": "API endpoints, plus a real-time channel"
      },
      {
-      "n": "62",
+      "n": "132",
       "l": "tabelas no banco de dados",
       "l_en": "database tables"
      },
      {
-      "n": "1.100+",
-      "l": "checagens automáticas ponta a ponta",
-      "l_en": "automated end-to-end checks"
+      "n": "1.365",
+      "l": "testes automatizados no código",
+      "l_en": "automated tests in the codebase"
      }
     ],
     "challengeTitle": "Delivery de verdade numa cidade que não aparece direito no mapa.",
@@ -604,11 +652,37 @@ window.MM_DATA = {
       ],
       "shots": [
        {
-        "src": "assets/img/projetos/tonaporta/v2/m-vitrine.webp",
+        "src": "assets/img/projetos/tonaporta/v3/m-inicio.webp",
         "kind": "mobile"
        },
        {
-        "src": "assets/img/projetos/tonaporta/v2/m-busca.webp",
+        "src": "assets/img/projetos/tonaporta/v3/m-ios-busca.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "Cardápio em vídeo e em vários idiomas",
+      "t_en": "Video menu in several languages",
+      "d": "Os pratos aparecem em vídeo na página da loja, em tela cheia e com botão para pedir. O app abre em oito idiomas, pensando em quem chega de fora na cidade.",
+      "d_en": "Dishes play as video on the store page, full screen with an order button. The app comes in eight languages, for people visiting town.",
+      "items": [
+       "Vídeo e fotos no mesmo prato",
+       "Português, inglês, espanhol, alemão, francês, italiano e chinês em duas escritas",
+       "Tradutor de balcão, por voz, para atender o turista"
+      ],
+      "items_en": [
+       "Video and photos on the same dish",
+       "Portuguese, English, Spanish, German, French, Italian and Chinese in two scripts",
+       "Voice translator at the counter for tourists"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/tonaporta/v3/m-loja.webp",
+        "kind": "mobile"
+       },
+       {
+        "src": "assets/img/projetos/tonaporta/v3/m-prato-em-video.webp",
         "kind": "mobile"
        }
       ]
@@ -736,23 +810,27 @@ window.MM_DATA = {
       ]
      },
      {
-      "t": "Salão com mesas e QR code",
-      "t_en": "Dine-in with tables and QR codes",
-      "d": "O mesmo sistema atende quem está na mesa. O cliente lê o QR, vê o cardápio, pede, chama a equipe e paga por PIX sem instalar nada. A loja acompanha tudo num mapa das mesas.",
-      "d_en": "The same system serves dine-in customers. They scan the QR, browse the menu, order, call the staff and pay by PIX with nothing to install. The store follows everything on a table map.",
+      "t": "Mesas, balcão e totem",
+      "t_en": "Tables, counter and kiosk",
+      "d": "O mesmo sistema atende a mesa, o balcão e o totem de autoatendimento. O cliente lê o QR, vê o cardápio, pede, chama a equipe e paga por PIX sem instalar nada.",
+      "d_en": "The same system serves tables, the counter and a self-service kiosk. Customers scan the QR code, browse, order, call staff and pay with PIX without installing anything.",
       "items": [
        "Comanda por rodadas, com taxa de serviço",
        "Divisão por partes iguais, por item ou por valor",
-       "Folha de QR codes pronta para imprimir"
+       "Folha de QR codes pronta para imprimir",
+       "Totem com senha de retirada no telão",
+       "Wi-Fi da casa e avaliação no Google no próprio cardápio"
       ],
       "items_en": [
        "Tabs by rounds, with service charge",
        "Split equally, by item or by amount",
-       "Printable QR code sheet"
+       "Printable QR code sheet",
+       "Kiosk with pickup numbers on a screen",
+       "House Wi-Fi and Google review right on the menu"
       ],
       "shots": [
        {
-        "src": "assets/img/projetos/tonaporta/v2/d-salao-comanda.webp",
+        "src": "assets/img/projetos/tonaporta/v3/d-telinha.webp",
         "kind": "desktop"
        }
       ]
@@ -810,28 +888,60 @@ window.MM_DATA = {
       ]
      },
      {
-      "t": "Pagamento com a divisão no próprio Mercado Pago",
-      "t_en": "Payments split inside Mercado Pago",
-      "d": "Cada loja conecta a sua conta do Mercado Pago e a comissão da plataforma sai no próprio pagamento, sem repasse manual. A parte mais sensível do sistema foi feita com cuidado redobrado.",
-      "d_en": "Each store connects its own Mercado Pago account and the platform's commission comes out of the payment itself, with no manual transfers. The most sensitive part of the system got extra care.",
+      "t": "Atendente no WhatsApp",
+      "t_en": "WhatsApp assistant",
+      "d": "O robô responde o cliente no WhatsApp da loja, manda o link do cardápio, acompanha o pedido e chama a equipe quando precisa. Está em teste com a primeira loja.",
+      "d_en": "The assistant answers customers on the store WhatsApp, sends the menu link, follows the order and calls staff when needed. It is in testing with the first store.",
       "items": [
-       "Credenciais de cada loja cifradas no banco",
-       "Aviso de pagamento validado por assinatura, com a situação sempre confirmada no Mercado Pago",
-       "PIX pago depois de expirar é devolvido sozinho",
-       "Prazos automáticos: loja que não aceita a tempo tem o pedido cancelado e o cliente não fica no prejuízo"
+       "Conversas no painel com áudio, fotos, reações e busca",
+       "A equipe assume a conversa e devolve quando quiser",
+       "Preço, pedido e horário conferidos no sistema antes de enviar",
+       "Campanhas, cupons e anúncios no mesmo painel"
       ],
       "items_en": [
-       "Each store's credentials encrypted in the database",
-       "Payment notices validated by signature, with status always confirmed at Mercado Pago",
-       "PIX paid after expiry is refunded automatically",
-       "Automatic deadlines: if a store doesn't accept in time, the order is cancelled and the customer isn't left out of pocket"
+       "Chats in the dashboard with audio, photos, reactions and search",
+       "Staff can take over a chat and hand it back",
+       "Prices, orders and hours checked against the system before sending",
+       "Campaigns, coupons and ads in the same dashboard"
+      ]
+     },
+     {
+      "t": "Rasta, o assistente do dono",
+      "t_en": "Rasta, the owner assistant",
+      "d": "Um assistente com personagem próprio: o dono pergunta por voz ou texto e recebe a resposta em voz e em gráficos.",
+      "d_en": "An assistant with its own character: the owner asks by voice or text and gets the answer out loud and in charts.",
+      "items": [
+       "Vendas, pratos que mais saem e horário de pico",
+       "Lista de compras montada por voz"
+      ],
+      "items_en": [
+       "Sales, best sellers and peak hours",
+       "Shopping list built by voice"
+      ]
+     },
+     {
+      "t": "Pagamento direto na conta da loja",
+      "t_en": "Payments go to the store account",
+      "d": "Cada loja conecta a própria conta do Mercado Pago e recebe por ela, sem repasse manual. A parte mais sensível do sistema foi feita com cuidado redobrado.",
+      "d_en": "Each store connects its own Mercado Pago account and gets paid there, with no manual transfers. The most sensitive part of the system was built with extra care.",
+      "items": [
+       "Credenciais de cada loja cifradas no banco",
+       "Aviso de pagamento validado por assinatura, com a situação conferida no Mercado Pago",
+       "Cobrança na maquininha Point com baixa no pedido",
+       "Prazo para a loja aceitar, com cancelamento e devolução automáticos"
+      ],
+      "items_en": [
+       "Each store credentials encrypted in the database",
+       "Signed payment notifications, with status checked at Mercado Pago",
+       "Charges on the Point card reader that mark the order as paid",
+       "A deadline for the store to accept, with automatic cancellation and refund"
       ]
      },
      {
       "t": "Disputas e suporte",
       "t_en": "Disputes and support",
-      "d": "Quando algo dá errado, o cliente abre uma disputa com motivo, valor e foto. A loja tem 24 horas para devolver ou contestar, e o suporte decide com as provas lado a lado: código, GPS, conversas e fotos.",
-      "d_en": "When something goes wrong, the customer opens a dispute with a reason, amount and photo. The store has 24 hours to refund or contest, and support decides with the evidence side by side: code, GPS, chats and photos.",
+      "d": "O cliente abre uma análise do pedido com motivo, valor e foto. A loja tem 24 horas para devolver ou contestar, e o suporte decide com código, GPS, conversas e fotos lado a lado.",
+      "d_en": "Customers open an order review with reason, amount and photo. The store has 24 hours to refund or contest, and support decides with code, GPS, chats and photos side by side.",
       "items": [
        "A decisão é executada na hora, com estorno ou crédito",
        "Termos com versão e vigência, e aceite registrado de cliente, loja e entregador",
@@ -850,28 +960,201 @@ window.MM_DATA = {
       ]
      },
      {
-      "t": "App para Android e iPhone",
-      "t_en": "Android and iPhone apps",
-      "d": "O sistema também roda como app nativo, com GPS em segundo plano para o entregador e avisos no celular. O cliente ainda pode usar pelo navegador ou instalar o site.",
-      "d_en": "The system also runs as a native app, with background GPS for couriers and phone notifications. Customers can still use the browser or install the site.",
+      "t": "App no iPhone e no Android",
+      "t_en": "App for iPhone and Android",
+      "d": "O app do iPhone está publicado na App Store e o de Android pode ser baixado pelo site. O cliente também usa direto pelo navegador.",
+      "d_en": "The iPhone app is published on the App Store and the Android one can be downloaded from the website. Customers can also use it in the browser.",
       "items": [
-       "APK assinado para Android e iPhone pelo TestFlight, com build automático",
-       "Avisos no Android e no iPhone integrados direto com o Google e a Apple",
+       "GPS em segundo plano para o entregador e avisos no celular",
+       "Entrar no computador lendo um QR com o celular",
        "Login com rosto ou digital e aparelhos confiáveis",
        "Passeios guiados para cliente, loja e entregador"
       ],
       "items_en": [
-       "Signed Android APK and iPhone via TestFlight, with automated builds",
-       "Android and iPhone notifications integrated directly with Google and Apple",
+       "Background GPS for couriers and phone notifications",
+       "Sign in on a computer by scanning a QR code with the phone",
        "Face or fingerprint login and trusted devices",
-       "Guided tours for customer, store and courier"
+       "Guided tours for customers, stores and couriers"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/tonaporta/v3/m-android-qr.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "Próxima versão: apps nativos (em desenvolvimento)",
+      "t_en": "Next version: native apps (in development)",
+      "d": "Os apps estão sendo refeitos do zero em SwiftUI, no iPhone, e em Kotlin com Jetpack Compose, no Android, com os modos cliente, loja e entregador num app só. Ainda em teste, fora das lojas de app.",
+      "d_en": "The apps are being rebuilt from scratch in SwiftUI for iPhone and Kotlin with Jetpack Compose for Android, with customer, store and courier modes in a single app. Still in testing, not yet in the app stores.",
+      "items": [
+       "Cliente com cardápio em vídeo, sacola, mapa e acompanhamento",
+       "Loja com pedidos, cozinha, cardápio e gestão no celular",
+       "Chamada de pedido novo que toma a tela"
+      ],
+      "items_en": [
+       "Customer side with video menu, cart, map and tracking",
+       "Store side with orders, kitchen, menu and management on the phone",
+       "Full-screen alert for new orders"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/tonaporta/v3/m-ios-inicio.webp",
+        "kind": "mobile"
+       },
+       {
+        "src": "assets/img/projetos/tonaporta/v3/m-android-loja-pedidos.webp",
+        "kind": "mobile"
+       }
+      ]
+     },
+     {
+      "t": "A loja no app nativo (em desenvolvimento)",
+      "t_en": "The store in the native app (in development)",
+      "d": "Telas do modo loja no app novo, com dados de demonstração: pedido chegando e a cozinha do turno.",
+      "d_en": "Store mode screens in the new app, with demo data: an incoming order and the kitchen queue.",
+      "items": [
+       "Aceitar o pedido com o tempo de preparo",
+       "Marcar pronto direto da cozinha"
+      ],
+      "items_en": [
+       "Accept the order with a preparation time",
+       "Mark items ready from the kitchen"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/tonaporta/v3/m-android-loja-pedido-novo.webp",
+        "kind": "mobile"
+       },
+       {
+        "src": "assets/img/projetos/tonaporta/v3/m-android-cozinha.webp",
+        "kind": "mobile"
+       }
       ]
      }
     ],
-    "result": "No ar em tonaporta.app, com a hamburgueria A Boa Leal como primeira loja. É um projeto próprio e segue em evolução: do pedido à entrega, cada passo roda na mesma plataforma.",
-    "result_en": "Live at tonaporta.app, with the burger shop A Boa Leal as its first store. It is my own project and still evolving: from order to delivery, every step runs on the same platform.",
-    "note": "A loja e o cardápio são reais. Pedidos, clientes, valores e notas nas telas são dados de demonstração.",
-    "note_en": "The store and menu are real. Orders, customers, amounts and ratings on these screens are demo data."
+    "result": "No ar em tonaporta.app e na App Store, em teste com a primeira loja, a hamburgueria A Boa Leal. No ar: pedido, cozinha, mesas, balcão, entrega, pagamento e cardápio em vídeo.\n\nEm teste: o atendente no WhatsApp. Em desenvolvimento: os apps nativos para iPhone e Android, o bot do Instagram e um app próprio para a maquininha.",
+    "result_en": "Live at tonaporta.app and on the App Store, in testing with its first store, the A Boa Leal burger place. Live: ordering, kitchen, tables, counter, delivery, payments and video menu.\n\nIn testing: the WhatsApp assistant. In development: the native iPhone and Android apps, the Instagram bot and a dedicated card reader app.",
+    "note": "A loja e o cardápio são reais. Pedidos, clientes, valores e notas nas telas dos painéis são dados de demonstração.",
+    "note_en": "The store and menu are real. Orders, customers, amounts and ratings on the dashboard screens are demo data.",
+    "series": {
+     "title": "A construção do app, contada em episódios.",
+     "title_en": "Building the app, told in episodes.",
+     "text": "Uma série em vídeo sobre como o Tô na Porta nasceu e vem sendo construído. O primeiro episódio já está aqui; os próximos ainda vão ser gravados.",
+     "text_en": "A video series on how Tô na Porta was born and how it is being built. The first episode is here; the next ones are yet to be recorded.",
+     "episodes": [
+      {
+       "n": 1,
+       "t": "Como tudo começou",
+       "t_en": "How it all started",
+       "tag": "A ideia",
+       "tag_en": "The idea",
+       "cover": "assets/img/projetos/to-na-porta/v3/ep1-capa.webp",
+       "d": "Da demissão em São Paulo à mudança para a Chapada Diamantina: de onde veio a ideia do app.",
+       "d_en": "From losing a job in São Paulo to moving to Chapada Diamantina: where the idea for the app came from.",
+       "duration": "8:39",
+       "src": "assets/video/tonaporta-ep1/master.m3u8",
+       "chapters": [
+        {
+         "t": 0,
+         "pt": "Apresentação",
+         "en": "Introduction"
+        },
+        {
+         "t": 40,
+         "pt": "Maio de 2025: a primeira ideia",
+         "en": "May 2025: the first idea"
+        },
+        {
+         "t": 114,
+         "pt": "A virada em São Paulo",
+         "en": "The turning point in São Paulo"
+        },
+        {
+         "t": 154,
+         "pt": "Atendimento, entrega e cliente",
+         "en": "Counter, delivery and customer"
+        },
+        {
+         "t": 231,
+         "pt": "Um problema: a Chapada Diamantina",
+         "en": "One problem: Chapada Diamantina"
+        },
+        {
+         "t": 265,
+         "pt": "Deixar a família",
+         "en": "Leaving family behind"
+        },
+        {
+         "t": 292,
+         "pt": "A viagem",
+         "en": "The journey"
+        },
+        {
+         "t": 333,
+         "pt": "Por que a Chapada",
+         "en": "Why Chapada"
+        },
+        {
+         "t": 396,
+         "pt": "A vida em Lençóis",
+         "en": "Life in Lençóis"
+        },
+        {
+         "t": 427,
+         "pt": "A proposta do aplicativo",
+         "en": "What the app is for"
+        },
+        {
+         "t": 455,
+         "pt": "O que vem na série",
+         "en": "What comes next"
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "t": "A cara do app",
+       "t_en": "The face of the app",
+       "tag": "O personagem",
+       "tag_en": "The character",
+       "cover": "assets/img/projetos/to-na-porta/v3/ep2-capa.webp"
+      },
+      {
+       "n": 3,
+       "t": "Na palma da mão",
+       "t_en": "In the palm of your hand",
+       "tag": "O aplicativo",
+       "tag_en": "The app",
+       "cover": "assets/img/projetos/to-na-porta/v3/ep3-capa.webp"
+      },
+      {
+       "n": 4,
+       "t": "Dentro da cozinha",
+       "t_en": "Inside the kitchen",
+       "tag": "A loja",
+       "tag_en": "The store",
+       "cover": "assets/img/projetos/to-na-porta/v3/ep4-capa.webp"
+      },
+      {
+       "n": 5,
+       "t": "Saiu pra entrega",
+       "t_en": "Out for delivery",
+       "tag": "O caminho",
+       "tag_en": "The route",
+       "cover": "assets/img/projetos/to-na-porta/v3/ep5-capa.webp"
+      },
+      {
+       "n": 6,
+       "t": "A cidade no mapa",
+       "t_en": "The town on the map",
+       "tag": "Lençóis",
+       "tag_en": "Lençóis",
+       "cover": "assets/img/projetos/to-na-porta/v3/ep6-capa.webp"
+      }
+     ]
+    }
    }
   },
   {
@@ -900,6 +1183,8 @@ window.MM_DATA = {
    "coverImage": "assets/img/projetos/psy/capa.webp",
    "desktopImages": [
     "assets/img/projetos/psy/v2/d-home-hero.webp",
+    "assets/img/projetos/psy/v3/d-geologia.webp",
+    "assets/img/projetos/psy/v3/d-geologia-areia.webp",
     "assets/img/projetos/psy/v2/d-mapa-lugar.webp",
     "assets/img/projetos/psy/v2/d-mapa-roteiro.webp",
     "assets/img/projetos/psy/v2/d-roteiros-lista.webp",
@@ -978,7 +1263,7 @@ window.MM_DATA = {
      {
       "n": "4",
       "l": "idiomas no site inteiro: português, inglês, francês e espanhol",
-      "l_en": "languages across the site: Portuguese, English, French and Spanish"
+      "l_en": "languages across the whole site: Portuguese, English, French and Spanish"
      },
      {
       "n": "43",
@@ -988,12 +1273,12 @@ window.MM_DATA = {
      {
       "n": "10",
       "l": "abas no editor de roteiros, do dia a dia às versões salvas",
-      "l_en": "tabs in the route editor, from daily plans to saved versions"
+      "l_en": "tabs in the route editor, from the daily plan to saved versions"
      },
      {
-      "n": "100",
-      "l": "no Lighthouse em acessibilidade, boas práticas e SEO",
-      "l_en": "Lighthouse score for accessibility, best practices and SEO"
+      "n": "141",
+      "l": "rotas de API por trás do site e do painel",
+      "l_en": "API endpoints behind the site and dashboard"
      }
     ],
     "challengeTitle": "Vender a Chapada para o mundo, sem perder ninguém no WhatsApp.",
@@ -1021,6 +1306,26 @@ window.MM_DATA = {
       "shots": [
        {
         "src": "assets/img/projetos/psy/v2/d-mapa-lugar.webp",
+        "kind": "desktop"
+       }
+      ]
+     },
+     {
+      "t": "A geologia da Chapada em animação",
+      "t_en": "The geology of Chapada, animated",
+      "d": "Uma página conta como a região se formou: conforme a pessoa rola, a paisagem muda de mar de areia a serras e cânions.",
+      "d_en": "A page tells how the region was formed: as the visitor scrolls, the landscape changes from a sea of sand to ridges and canyons.",
+      "items": [
+       "Linha do tempo de 1,5 bilhão de anos até hoje",
+       "Animação conduzida pela rolagem"
+      ],
+      "items_en": [
+       "Timeline from 1.5 billion years ago to today",
+       "Scroll-driven animation"
+      ],
+      "shots": [
+       {
+        "src": "assets/img/projetos/psy/v3/d-geologia.webp",
         "kind": "desktop"
        }
       ]
@@ -1125,12 +1430,14 @@ window.MM_DATA = {
       "items": [
        "Etapas: novo, em conversa, proposta, convertido e não converteu",
        "Tela inicial com leads em aberto, vendas do mês e o que sobra para a agência",
-       "Número do WhatsApp conectado por QR, com resposta direto pelo painel"
+       "Número do WhatsApp conectado por QR, com resposta direto pelo painel",
+       "Conversas no painel com áudio, fotos e arquivos"
       ],
       "items_en": [
        "Stages: new, in conversation, proposal, converted and lost",
        "Home screen with open leads, monthly sales and what is left for the agency",
-       "WhatsApp number connected by QR, with replies from the dashboard"
+       "WhatsApp number connected by QR, with replies from the dashboard",
+       "Chats in the dashboard with audio, photos and files"
       ],
       "shots": [
        {
@@ -1147,7 +1454,7 @@ window.MM_DATA = {
       "items": [
        "Simulador para testar o bot sem falar com cliente",
        "Transcrição de áudio e leitura de imagens e PDFs",
-       "Mais de um provedor de IA, com troca automática se um falhar"
+       "Mais de um provedor de IA, com troca automática entre eles"
       ],
       "items_en": [
        "Simulator to test the bot without talking to customers",
@@ -1203,13 +1510,13 @@ window.MM_DATA = {
       "d": "As tarefas ficam num quadro de arrastar, com checklist, prazo, responsável e ligação com roteiro ou lead. O painel pode ser instalado no celular, e cada pessoa acessa só o que seu perfil permite.",
       "d_en": "Tasks live on a drag-and-drop board, with checklists, deadlines, owners and links to routes or leads. The dashboard can be installed on a phone, and each person sees only what their profile allows.",
       "items": [
-       "16 permissões e perfis de acesso editáveis",
+       "15 permissões e perfis de acesso editáveis",
        "Login com rosto ou digital e aviso de aparelho novo",
        "Histórico de quem alterou o quê",
        "10 passeios guiados para aprender a usar"
       ],
       "items_en": [
-       "16 permissions and editable access profiles",
+       "15 permissions and editable access profiles",
        "Face or fingerprint login and new-device checks",
        "History of who changed what",
        "10 guided tours to learn the system"
@@ -1226,8 +1533,8 @@ window.MM_DATA = {
       ]
      }
     ],
-    "result": "No ar desde outubro de 2026, com Lighthouse no celular entre 93 e 100 nas páginas medidas e nota máxima em acessibilidade, boas práticas e SEO. Hoje a agência vende em quatro idiomas e toca leads, custos e saídas num lugar só.",
-    "result_en": "Live since October 2026, with mobile Lighthouse scores between 93 and 100 on the measured pages and top marks for accessibility, best practices and SEO. The agency now sells in four languages and runs leads, costs and departures in one place.",
+    "result": "No ar em psy-trekking.com desde outubro de 2026. A agência apresenta os roteiros em quatro idiomas e tem leads, custos e saídas num painel só.",
+    "result_en": "Live at psy-trekking.com since October 2026. The agency presents its routes in four languages and has leads, costs and departures in a single dashboard.",
     "note": "As telas do painel e do card de reserva usam dados de demonstração.",
     "note_en": "Dashboard and booking card screens use demo data."
    }
@@ -1483,8 +1790,8 @@ window.MM_DATA = {
       ]
      }
     ],
-    "result": "Do primeiro commit ao ar em três dias, sem custo de hospedagem. A Lina divulgou um link só, os convidados escolheram sem repetir presente e ela acompanhou cada reserva pelo painel.",
-    "result_en": "From first commit to live in three days, with no hosting costs. Lina shared a single link, guests picked gifts without doubling up and she followed every reservation from the dashboard.",
+    "result": "Do primeiro commit ao ar em três dias, sem custo de hospedagem. A Lina divulgou um link só, os convidados escolheram sem repetir presente e ela acompanhou cada reserva pelo painel. O site continua no ar, com 34 das 61 unidades da lista reservadas.",
+    "result_en": "From first commit to live in three days, with no hosting cost. Lina shared a single link, guests chose without doubling up and she followed every reservation in her dashboard. The site is still live, with 34 of the 61 units on the list reserved.",
     "note": "As telas do painel usam dados de demonstração.",
     "note_en": "Dashboard screens use demo data."
    }

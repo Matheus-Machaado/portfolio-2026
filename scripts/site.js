@@ -461,6 +461,30 @@
     var i = caseShots.push(s.src) - 1;
     return '<button type="button" class="pc-shot is-' + (s.kind || "desktop") + '" data-ci="' + i + '"><span class="shot-frame"><img src="' + s.src + '" alt="' + alt + '" loading="lazy"></span></button>';
   }
+  // Série em vídeo dentro do case (dados em case.series no dados.js). Episódio com "src" toca no player; sem, aparece "em breve".
+  var PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  function mmss(s) { return Math.floor(s / 60) + ":" + ("0" + Math.floor(s % 60)).slice(-2); }
+  function seriesHtml(s) {
+    var en = lang === "en", word = en ? "Episode " : "Episódio ";
+    var ready = s.episodes.filter(function (e) { return e.src; }), soon = s.episodes.filter(function (e) { return !e.src; });
+    var h = '<section class="pc-sec pc-serie" id="pc-serie"><p class="label soft-label">' + (en ? "(Video series)" : "(Série em vídeo)") + '</p><h3 class="pc-h">' + L(s, "title") + '</h3><div class="pc-text"><p>' + L(s, "text") + "</p></div>";
+    h += ready.map(function (e) {
+      var name = L(e, "t");
+      return '<article class="ep">' +
+        '<button type="button" class="ep-cover" data-ep="' + e.n + '" aria-label="' + (en ? "Watch " : "Assistir ao ") + word.toLowerCase() + e.n + ": " + name + '"><img src="' + e.cover + '" alt="" width="720" height="1280" loading="lazy"><span class="ep-play">' + PLAY_SVG + '</span><span class="ep-time label">' + e.duration + "</span></button>" +
+        '<div class="ep-info"><span class="label ep-kicker">' + word + e.n + " · " + L(e, "tag") + "</span><h4>" + name + "</h4><p>" + L(e, "d") + "</p>" +
+        '<button type="button" class="pill solid ep-watch" data-ep="' + e.n + '"><span>' + (en ? "Watch episode " : "Assistir ao episódio ") + e.n + "</span>" + PLAY_SVG + "</button>" +
+        (e.chapters ? '<ol class="ep-chapters">' + e.chapters.map(function (c) { return '<li><button type="button" data-ep="' + e.n + '" data-t="' + c.t + '"><time>' + mmss(c.t) + "</time><span>" + (en ? c.en : c.pt) + "</span></button></li>"; }).join("") + "</ol>" : "") +
+        (en ? '<p class="ep-note">Spoken in Portuguese, with captions.</p>' : "") +
+        "</div></article>";
+    }).join("");
+    if (soon.length) {
+      h += '<ul class="ep-next">' + soon.map(function (e) {
+        return '<li><span class="ep-thumb">' + (e.cover ? '<img src="' + e.cover + '" alt="" width="540" height="960" loading="lazy">' : "") + '<span class="label ep-soon">' + (en ? "Coming soon" : "Em breve") + '</span></span><span class="label">Ep. ' + e.n + "</span><b>" + L(e, "t") + "</b></li>";
+      }).join("") + "</ul>";
+    }
+    return h + "</section>";
+  }
   function renderCase(p) {
     var c = p.case, box = $("#pd-case"), meta = $("#pd-meta"), toc = $("#pd-toc");
     caseShots = [];
@@ -468,6 +492,7 @@
     var en = lang === "en", h = "";
     if (c.cover) h += '<figure class="pc-cover">' + shotHtml(c.cover, p.title) + "</figure>";
     if (c.highlights) h += '<ul class="pc-nums">' + c.highlights.map(function (x) { return "<li><b>" + x.n + "</b><span>" + L(x, "l") + "</span></li>"; }).join("") + "</ul>";
+    if (c.series) h += seriesHtml(c.series);
     if (c.challenge) h += '<section class="pc-sec" id="pc-desafio"><p class="label soft-label">' + (en ? "(The challenge)" : "(O desafio)") + '</p><h3 class="pc-h">' + L(c, "challengeTitle") + '</h3><div class="pc-text">' + paras(L(c, "challenge")) + "</div></section>";
     if (c.modules) {
       h += '<section class="pc-sec" id="pc-modulos"><p class="label soft-label">' + (en ? "(What was built)" : "(O que foi construído)") + '</p><h3 class="pc-h">' + L(c, "modulesTitle") + "</h3>";
@@ -487,6 +512,7 @@
     meta.innerHTML = (c.meta || []).map(function (x) { return "<div><dt class=\"label soft-label\">" + L(x, "k") + "</dt><dd>" + L(x, "v") + "</dd></div>"; }).join("");
     meta.hidden = !(c.meta && c.meta.length);
     var links = [];
+    if (c.series) links.push(["pc-serie", en ? "Video series" : "A série em vídeo"]);
     if (c.challenge) links.push(["pc-desafio", en ? "The challenge" : "O desafio"]);
     if (c.modules) links.push(["pc-modulos", en ? "What was built" : "O que foi construído"]);
     if (c.result) links.push(["pc-resultado", en ? "Result" : "Resultado"]);
@@ -558,6 +584,7 @@
   }
   function closeProject() {
     if (pd.hidden) return;
+    if (window.MMPlayer && window.MMPlayer.isOpen()) window.MMPlayer.close();
     var finish = function () { pd.hidden = true; pd.classList.remove("is-out"); root.classList.remove("lock"); current = null; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); };
     if (reduceMotion) finish(); else { pd.classList.add("is-out"); setTimeout(finish, 430); }
   }
@@ -880,6 +907,18 @@
     },
     com: { key: "com-60", src: "https://matheus-machado-media.netlify.app/comercial/comercial-1080.mp4", poster: "assets/img/projetos/abdous/comercial-poster.webp", vertical: true, kicker: { pt: "Comercial", en: "Commercial" }, title: { pt: "Abdou's Barber", en: "Abdou's Barber" }, chapters: [] }
   };
+  // episódios da série (case.series): entram na mesma lista de vídeos, como ep1, ep2...
+  DATA.projects.forEach(function (p) {
+    ((p.case && p.case.series && p.case.series.episodes) || []).forEach(function (e) {
+      if (!e.src) return;
+      VIDEOS["ep" + e.n] = { key: p.id + "-ep" + e.n, src: e.src, poster: e.cover, vertical: true, kicker: { pt: "Episódio " + e.n, en: "Episode " + e.n }, title: { pt: e.t, en: e.t_en || e.t }, chapters: e.chapters || [] };
+    });
+  });
+  // o detalhe do projeto é montado na hora, então o clique é ouvido no container
+  $("#pd-case").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ep]");
+    if (b) playVideo("ep" + b.dataset.ep, b.dataset.t ? +b.dataset.t : undefined);
+  });
   var loopVid = $(".film-loop");
   function playVideo(id, start) {
     var v = VIDEOS[id];
@@ -889,7 +928,7 @@
     window.MMPlayer.open({
       key: v.key, src: v.src, poster: v.poster, vertical: v.vertical, chapters: v.chapters, start: start,
       kicker: v.kicker[lang], title: v.title[lang],
-      onOpen: function () { updFab(); }, onClose: function () { root.classList.remove("lock"); updFab(); },
+      onOpen: function () { updFab(); }, onClose: function () { if (pd.hidden) root.classList.remove("lock"); else root.classList.add("lock"); updFab(); },
       // contador: 1 play por vídeo por sessão; "assistiu" marca cada trecho de 10% que passou tocando
       // (pulo na barra não conta), pra ver até onde a pessoa foi
       onPlay: function () { onceInSession("mm-p-" + id, function () { countEvent("play", id, sessOrigin()); }); },

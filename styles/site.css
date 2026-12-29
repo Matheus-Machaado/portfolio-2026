@@ -1872,3 +1872,43 @@ html.js .work-grid > li:not(.is-in) .wk-sh { opacity: 0; }
   .mv-list::-webkit-scrollbar { display: none; }
   .mv { scroll-snap-align: start; }
 }
+
+/* =========================================================
+   Série em vídeo dentro do case (episódios verticais)
+   ========================================================= */
+.ep { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: clamp(32px, 4vw, 48px); }
+.ep-cover { all: unset; position: relative; display: block; cursor: pointer; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; background: var(--bg-3); }
+.ep-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.ep-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
+.ep-cover:hover img { transform: scale(1.03); }
+.ep-play { position: absolute; left: 50%; top: 42%; translate: -50% -50%; width: 74px; height: 74px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; transition: scale .35s var(--ease); }
+.ep-cover:hover .ep-play { scale: 1.08; }
+.ep-play svg { width: 30px; height: 30px; fill: currentColor; }
+.ep-time { position: absolute; right: 10px; top: 10px; background: #0c0b0acc; color: #fff; padding: 5px 9px; border-radius: 6px; }
+.ep-info { display: grid; gap: 14px; justify-items: start; min-width: 0; }
+.ep-kicker { color: var(--accent); }
+.ep-info h4 { margin: 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
+.ep-info p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 56ch; }
+.ep-watch svg { width: 15px; height: 15px; fill: currentColor; }
+.ep-chapters { list-style: none; margin: 10px 0 0; padding: 0; justify-self: stretch; columns: 2 230px; column-gap: 28px; }
+.ep-chapters li { break-inside: avoid; border-top: 1px solid var(--line); }
+.ep-chapters button { all: unset; box-sizing: border-box; width: 100%; display: flex; gap: 14px; align-items: baseline; padding: 11px 0; cursor: pointer; font-size: 14px; line-height: 1.4; font-weight: 600; transition: color .2s; }
+.ep-chapters button:hover { color: var(--accent); }
+.ep-chapters button:focus-visible { outline: 2px solid var(--accent); }
+.ep-chapters time { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); min-width: 34px; }
+.ep-info .ep-note { font-size: 13px; }
+.ep-next { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.ep-next li { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.ep-next .label { color: var(--muted); }
+.ep-next b { font-size: 14px; line-height: 1.3; }
+.ep-thumb { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--bg-3); border: 1px solid var(--line); margin-bottom: 8px; }
+.ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .34; filter: grayscale(.55); }
+.ep-thumb .ep-soon { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; color: var(--fg); background: #0c0b0ae0; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+@media (max-width: 1100px) { .ep-next { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .ep { grid-template-columns: minmax(0, 1fr); }
+  .ep-cover { width: min(280px, 100%); justify-self: center; }
+  .ep-next { gap: 10px; }
+  .ep-next b { font-size: 13px; }
+}
+.pl-speed { white-space: nowrap; }

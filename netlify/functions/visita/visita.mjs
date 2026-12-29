@@ -13,7 +13,7 @@ const ROBO = /bot|crawl|spider|slurp|facebookexternalhit|WhatsApp\/|HeadlessChro
 
 const vazio = (status) => new Response(null, { status });
 
-const VIDEOS = ["doc", "com"];
+const VIDEOS = ["doc", "com", "ep1", "ep2", "ep3", "ep4", "ep5", "ep6"];
 const TRECHOS = ["10", "20", "30", "40", "50", "60", "70", "80", "90", "100"];
 
 function valido(e, p, m) {

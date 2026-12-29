@@ -258,13 +258,15 @@
   }
 
   var hls = null;
+  // vídeo em pé: a qualidade é o lado menor (720x1280 é 720p)
+  function lado(l) { return l.width ? Math.min(l.width, l.height) : l.height; }
   function qLabel(h) { return h >= 1080 ? "1080p HD" : h + "p"; }
   function renderLevels(levels) {
     var qm = $(".pl-qmenu"), qb = el.querySelector('[data-act="quality"]');
     if (!levels || levels.length < 2) { qb.parentElement.hidden = true; return; }
     qb.parentElement.hidden = false;
     var cur = hls ? hls.autoLevelEnabled ? -1 : hls.currentLevel : -1;
-    var items = [{ i: -1, t: "Auto" }].concat(levels.map(function (l, i) { return { i: i, t: qLabel(l.height), h: l.height }; }).sort(function (a, b) { return b.h - a.h; }));
+    var items = [{ i: -1, t: "Auto" }].concat(levels.map(function (l, i) { return { i: i, t: qLabel(lado(l)), h: lado(l) }; }).sort(function (a, b) { return b.h - a.h; }));
     qm.innerHTML = items.map(function (it) { return '<li><button type="button" data-act="q" data-level="' + it.i + '" class="' + (it.i === cur ? "on" : "") + '">' + it.t + "</button></li>"; }).join("");
   }
   function setLevel(i) {
@@ -276,7 +278,7 @@
     var qb = el.querySelector('[data-act="quality"]');
     if (!hls) return;
     var lv = hls.levels[hls.currentLevel];
-    qb.textContent = (hls.autoLevelEnabled ? "Auto" : "") + (lv ? (hls.autoLevelEnabled ? " · " : "") + qLabel(lv.height) : "");
+    qb.textContent = (hls.autoLevelEnabled ? "Auto" : "") + (lv ? (hls.autoLevelEnabled ? " · " : "") + qLabel(lado(lv)) : "");
   }
   function loadSource(src) {
     if (hls) { hls.destroy(); hls = null; }

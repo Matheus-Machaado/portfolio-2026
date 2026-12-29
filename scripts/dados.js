@@ -520,13 +520,7 @@ window.MM_DATA = {
     "assets/img/projetos/tonaporta/v2/d-salao-mesas.webp",
     "assets/img/projetos/tonaporta/v2/d-salao-comanda.webp",
     "assets/img/projetos/tonaporta/v2/d-cardapio-editor.webp",
-    "assets/img/projetos/tonaporta/v2/d-gestao-turno.webp",
-    "assets/img/projetos/tonaporta/v2/d-gestao-estoque.webp",
-    "assets/img/projetos/tonaporta/v2/d-gestao-ficha.webp",
-    "assets/img/projetos/tonaporta/v2/d-gestao-caixa.webp",
-    "assets/img/projetos/tonaporta/v2/d-gestao-banco.webp",
     "assets/img/projetos/tonaporta/v2/d-config-zonas.webp",
-    "assets/img/projetos/tonaporta/v2/d-cupons.webp",
     "assets/img/projetos/tonaporta/v2/d-entregadores.webp",
     "assets/img/projetos/tonaporta/v2/d-avaliacoes.webp",
     "assets/img/projetos/tonaporta/v2/d-disputa.webp",
@@ -847,12 +841,6 @@ window.MM_DATA = {
        "Register by channel and sale-by-sale statement",
        "Bank statement import from any bank, in CSV or spreadsheet, with suggested expense categories",
        "Change missing at the door becomes PIX or credit for the customer"
-      ],
-      "shots": [
-       {
-        "src": "assets/img/projetos/tonaporta/v2/d-gestao-ficha.webp",
-        "kind": "desktop"
-       }
       ]
      },
      {

@@ -27,13 +27,16 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Trava lateral nos dois: com clip so no body o valor sobe pro viewport e o iPhone deixa a pagina arrastar pro lado (UX018). */
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; max-width: 100%; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html.intro, html.lock { overflow: hidden; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font-family: var(--font); font-size: 17px; line-height: 1.55; font-weight: 500; font-variation-settings: "wdth" 100;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; max-width: 100%; overscroll-behavior-x: none;
+  /* o dedo so rola pra cima e pra baixo; lista com overflow-x:auto e a propria area de rolagem e continua indo pro lado */
+  touch-action: pan-y pinch-zoom;
 }
 body::after {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 200; opacity: .17; mix-blend-mode: overlay;
@@ -1912,3 +1915,15 @@ html.js .work-grid > li:not(.is-in) .wk-sh { opacity: 0; }
   .ep-next b { font-size: 13px; }
 }
 .pl-speed { white-space: nowrap; }
+
+/* Caixas que rolam na vertical nunca arrastam pro lado: overflow-y:auto sozinho vira overflow-x:auto (UX018). */
+.pd, .pd-side-scroll, .pd-main, .certs-box, .menu, .pl-list { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
+#pd-demo { margin-inline: clamp(24px, 3.2vw, 46px); }
+@media (max-width: 1000px) {
+  .pd-side-scroll, .pd-main { overflow: visible; overflow-x: clip; }
+  .pd-side-foot { flex-wrap: wrap; }
+  .pd-side-foot > * { flex: 1 1 auto; }
+  .pd-side-foot .sh .pill { width: 100%; }
+  #pd-demo { margin-inline: var(--gx) var(--gxr); }
+}
+@media (max-width: 360px) { .seg button { padding-inline: 10px; gap: 6px; } }

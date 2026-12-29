@@ -507,8 +507,9 @@
       }).join("") + "</section>";
     }
     if (c.result) h += '<section class="pc-sec pc-result" id="pc-resultado"><p class="label soft-label">' + (en ? "(Result)" : "(Resultado)") + '</p><div class="pc-text pc-big">' + paras(L(c, "result")) + "</div></section>";
-    if (c.note) h += '<p class="pc-note">' + L(c, "note") + "</p>";
     box.innerHTML = h; box.hidden = false;
+    var demo = $("#pd-demo");
+    if (demo) { demo.textContent = c.note ? L(c, "note") : ""; demo.hidden = !c.note; }
     meta.innerHTML = (c.meta || []).map(function (x) { return "<div><dt class=\"label soft-label\">" + L(x, "k") + "</dt><dd>" + L(x, "v") + "</dd></div>"; }).join("");
     meta.hidden = !(c.meta && c.meta.length);
     var links = [];

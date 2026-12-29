@@ -34,7 +34,7 @@ const PT = {
       "Varredura e recuperação de documentos que recupera mais de 300 oportunidades por semana.",
     ]],
     ["Estagiário de Desenvolvimento", "Ridolfinvest", "mar 2024 a dez 2024", "", ["Automações, raspagem de dados e integrações com Python, SQL e JavaScript; efetivado como desenvolvedor em nove meses."]],
-    ["Jovem Aprendiz de TI", "Totale Tecnologia", "2022 a 2024", "", ["Manutenção de hardware, instalação e configuração de software e suporte a usuários em ambiente corporativo."]],
+    ["Jovem Aprendiz de TI", "Totale Tecnologia", "2022", "", ["Manutenção de hardware, instalação e configuração de software e suporte a usuários em ambiente corporativo."]],
   ],
   form: [["MBA em Engenharia de Software", "USP/ESALQ", "nov 2025 a atual"], ["Tecnólogo em Análise e Desenvolvimento de Sistemas", "FIAP", "concluído em 2024"]],
   comp: [
@@ -76,7 +76,7 @@ const EN = {
       "Document scanning and recovery that recovers more than 300 opportunities per week.",
     ]],
     ["Software Development Intern", "Ridolfinvest", "Mar 2024 to Dec 2024", "", ["Automation, data scraping and integrations with Python, SQL and JavaScript; hired as a developer after nine months."]],
-    ["IT Apprentice", "Totale Tecnologia", "2022 to 2024", "", ["Hardware maintenance, software installation and configuration, and user support in a corporate environment."]],
+    ["IT Apprentice", "Totale Tecnologia", "2022", "", ["Hardware maintenance, software installation and configuration, and user support in a corporate environment."]],
   ],
   form: [["MBA in Software Engineering", "University of São Paulo (USP/ESALQ)", "Nov 2025 to present"], ["Associate degree in Systems Analysis and Development", "FIAP", "Completed 2024"]],
   comp: [

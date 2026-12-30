@@ -4,6 +4,7 @@
 // A chave inteira é o dado (contar = listar chaves), então dois acessos ao mesmo tempo nunca
 // se atropelam como aconteceria com um contador lido e regravado.
 import { getStore } from "./blobs.mjs";
+import { CONFIG, receberVisitas } from "../../lib/medidor.mjs";
 
 const CANAIS = ["whatsapp", "linkedin", "link", "nativo"];
 const ORIGENS = ["direto", "google", "busca", "linkedin", "whatsapp", "instagram", "github", "outro"];
@@ -36,6 +37,8 @@ export default async (req) => {
   let b;
   try {
     const txt = await req.text();
+    // lote do medidor padrão do squad (lista em "e"): mesma rota, guardado à parte para a Ritmo
+    if (txt.startsWith('{"s":')) return receberVisitas(new Request(req.url, { method: "POST", headers: { "user-agent": req.headers.get("user-agent") || "" }, body: txt }), () => getStore("visitas"), CONFIG);
     if (txt.length > 300) return vazio(413);
     b = JSON.parse(txt);
   } catch {
@@ -51,4 +54,4 @@ export default async (req) => {
   return vazio(204);
 };
 
-export const config = { path: "/api/visita" };
+export const config = { path: "/api/visita", rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };

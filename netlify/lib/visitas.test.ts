@@ -53,7 +53,7 @@ test("conta visitas, pessoas, origens, páginas, aparelhos, ações e resultados
     { ...b, tipo: "visita", sessao: "A", n: 2 },
     { ...b, tipo: "visita", sessao: "B", origem: "google", dispositivo: "computador", n: 1 },
     { ...b, tipo: "pagina", sessao: "A", n: 3 },
-    { ...b, tipo: "clique_whatsapp", sessao: "B", n: 1 },
+    { ...b, tipo: "clique_whatsapp", sessao: "B", dispositivo: "computador", n: 1 },
   ];
   const r = montarResposta({ sistema: "x", de: "2026-12-28", ate: "2026-12-29", medindoDesde: "2026-12-29", linhas, resultados: [{ dia: "2026-12-29", id: "pedidos", n: 1 }, { dia: "2026-12-29", id: "pedidos", n: 1 }, { dia: "2026-12-01", id: "pedidos", n: 9 }], rotulos: { acoes: {}, resultados: {} }, equipe: null });
   assert.equal(r.dias.length, 1, "dia sem dado não vira zero e dia fora do período não entra");

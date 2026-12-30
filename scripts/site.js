@@ -687,8 +687,11 @@
   // Visitas, projetos abertos e compartilhamentos vão para netlify/functions/visita (sem cookie, sem IP,
   // sem nada que identifique a pessoa). Painel em /visitas/. Fora do domínio de produção não manda nada.
   var LIVE = location.hostname === "matheus-machado-dev.com.br";
+  // o que também vale como ação no medidor padrão (scripts/medidor.js), que alimenta o painel da Ritmo
+  var ACAO = { projeto: "abriu_projeto", "case": "viu_case", play: "deu_play", compartilhou: "compartilhou" };
   function countEvent(e, p, m) {
     if (!LIVE) return;
+    if (ACAO[e] && window.medirVisita) window.medirVisita(ACAO[e]);
     var body = JSON.stringify({ e: e, p: p || "-", m: m || "-", l: lang });
     try { if (navigator.sendBeacon && navigator.sendBeacon("/api/visita", new Blob([body], { type: "application/json" }))) return; } catch (x) {}
     try { fetch("/api/visita", { method: "POST", body: body, keepalive: true }); } catch (x) {}
